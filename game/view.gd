@@ -1,10 +1,31 @@
 extends Control
 const CARD_VIEW = preload("uid://ba3xcya0kdj1h")
 signal string(view:cardView)
+@onready var stringV: Control = $"../string"
+
+var board:Board
 
 func _ready() -> void:
 	get_viewport().physics_object_picking_sort = true
 	get_viewport().physics_object_picking_first_only = true
+
+func clear():
+	stringV.clear()
+	for i in get_children():
+		i.queue_free()
+
+func updataBoard(_board:Board):
+	board = _board
+	var result : ScoreResult = board.score()
+	calCard(result.perCard)
+	calString(result.perString)
+
+func calCard(perCard):
+	var currentCard := get_children().map(func (view:cardView): return view.card)
+	for c in board.card:
+		if !(currentCard.has(c)):
+			addCard(c)
+		getCardView(c).setScore(perCard[c])
 
 func addCard(card : CardInst):
 	var card_v = CARD_VIEW.instantiate()
@@ -28,3 +49,23 @@ func z_orderCal():
 	for c in get_children():
 		c.z_index = i * 5
 		i += 1
+
+func calString(perString):
+	stringV.clear()
+	var pair : Array[cardView] = []
+	var cardV = get_children()
+	for s in board.string:
+		for cv in cardV:
+			if (s.has(cv.card)):
+				pair.append(cv)
+			if pair.size() == 2:
+				break
+		stringV.addString(pair.duplicate(), perString[s])
+		pair.clear()
+		
+func getCardView(target:CardInst):
+	for i in get_children():
+		if i.card == target:
+			return i
+			
+		

@@ -8,6 +8,12 @@
 [sub_resource type="FontVariation" id="FontVariation_jmuij"]
 base_font = ExtResource("2_ar056")
 
+[sub_resource type="LabelSettings" id="LabelSettings_ar056"]
+font = SubResource("FontVariation_jmuij")
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+outline_size = 10
+
 [sub_resource type="LabelSettings" id="LabelSettings_ory5u"]
 font = SubResource("FontVariation_jmuij")
 font_color = Color(0, 0, 0, 1)
@@ -21,6 +27,19 @@ anchors_preset = 0
 size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("1_lgvil")
+
+[node name="score" type="Label" parent="." unique_id=1031386323]
+z_index = 2
+layout_mode = 0
+offset_left = -82.0
+offset_top = -15.0
+offset_right = -31.0
+offset_bottom = 7.0
+text = "000"
+label_settings = SubResource("LabelSettings_ar056")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="cardName" type="Label" parent="." unique_id=391723599]
 z_index = 2

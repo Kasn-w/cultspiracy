@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b4ldw3x1dgmn"]
+
+[ext_resource type="Texture2D" uid="uid://c7xw4xonbpphp" path="res://view/texture/stringTexture.png" id="1_ag1pm"]
+[ext_resource type="Script" uid="uid://ckka70mwcpb8v" path="res://view/string_view.gd" id="1_ud2t2"]
+[ext_resource type="FontFile" uid="uid://cri6docnv8yii" path="res://view/font/VCR_OSD_MONO_1.001.ttf" id="3_bohom"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_u3xa8"]
+font = ExtResource("3_bohom")
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[node name="StringView" type="Line2D" unique_id=1814796338]
+z_index = 100
+width = 5.0
+default_color = Color(0.9482029, 0.0005521319, 0.1038977, 1)
+texture = ExtResource("1_ag1pm")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource("1_ud2t2")
+
+[node name="score" type="Label" parent="." unique_id=873545107]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = 20.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "0000"
+label_settings = SubResource("LabelSettings_u3xa8")
+horizontal_alignment = 1
+vertical_alignment = 1

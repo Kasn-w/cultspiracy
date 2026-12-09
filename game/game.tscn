@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://tagl0a6v3bkb" path="res://game/game.gd" id="1_vasa2"]
 [ext_resource type="Script" uid="uid://bmsqjtrxw35j1" path="res://game/view.gd" id="2_4fuuu"]
+[ext_resource type="Script" uid="uid://bii7ousgqkdlm" path="res://game/string.gd" id="2_dxrkv"]
 [ext_resource type="PackedScene" uid="uid://de3dcqmay3y74" path="res://game/hud.tscn" id="2_h7iqs"]
 
 [sub_resource type="Gradient" id="Gradient_h7iqs"]
@@ -26,6 +27,13 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_4fuuu")
+
+[node name="string" type="Control" parent="." unique_id=2101799321]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_dxrkv")
 
 [node name="Hud" parent="." unique_id=2103329994 instance=ExtResource("2_h7iqs")]
 

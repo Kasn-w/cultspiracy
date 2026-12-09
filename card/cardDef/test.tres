@@ -8,5 +8,5 @@ script = ExtResource("2_01cyl")
 id = &"TEST"
 art = "res://card/cardArt/testArt.png"
 base_tags = Array[int]([0, 2, 1, 3, 4])
-base = 5
+base = 10
 metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

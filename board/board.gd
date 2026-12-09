@@ -26,6 +26,10 @@ func validation(checked_card: CardInst = null, first: bool = false):
 			return false
 		return true
 
+func addCard(_card: CardInst):
+	if !(card.has(_card)):
+		card.append(_card)
+
 func addString(pair: Array[CardInst]):
 	for s in string:
 		if _checkPair(pair, s):
@@ -41,3 +45,6 @@ func _checkPair(a:Array[CardInst],b:Array[CardInst]):
 	if b.has(a[0]) and b.has(a[1]):
 		flag = true
 	return flag
+
+func score() -> ScoreResult:
+	return scorer.score(self)

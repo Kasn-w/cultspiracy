@@ -20,6 +20,7 @@ var pull := false
 var offset: Vector2
 @onready var card_name: Label = $cardName
 @onready var card_art: Sprite2D = $cardArt
+@onready var score_label: Label = $score
 
 var tag_arr := []
 @onready var main_tag: Sprite2D = $mainTag
@@ -35,6 +36,7 @@ func _init(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> voi
 func setup(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> void:
 	card = _card
 	card_name.text = String(card.def.id)
+	setScore(card.def.base)
 	card_art.texture = load(card.def.art)
 	tag_arr.append(main_tag)
 	tag_arr.append(tag_2)
@@ -49,6 +51,9 @@ func setup(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> voi
 		if count == 5:
 			break
 	main_cat.modulate = colorCat[card.def.category]
+
+func setScore(score:int):
+	score_label.text = str(score)
 
 func _process(delta: float) -> void:
 	if pull:

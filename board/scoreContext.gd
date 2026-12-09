@@ -66,4 +66,19 @@ func addBase(card: CardInst):
 func finish():
 	_group()
 	var result = ScoreResult.new()
+	result.mult = 1.0 + mult
+	result.perCard = base
+	for s in board.string:
+		var sum = base[s[0]] + base[s[1]]
+		result.perString[s] = sum
+		result.chip += sum
+	result.total = result.chip * result.mult
+	result.bad = over_cap()
 	return result
+
+func over_cap():
+	var bad : Array[CardInst] = []
+	for c in board.card:
+		if neighbor[c].size() > cap[c]:
+			bad.append(c)
+	return bad
