@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://dmn2487yhmsvs"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_uokd7"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="2_uiejm"]
+
+[resource]
+script = ExtResource("2_uiejm")
+id = &"TEST3"
+art = "res://card/cardArt/testArt.png"
+category = 1
+base_tags = Array[int]([0])
+base = 5
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

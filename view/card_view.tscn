@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://ba3xcya0kdj1h"]
+
+[ext_resource type="Script" uid="uid://b26onccsu62xg" path="res://view/card_view.gd" id="1_lgvil"]
+[ext_resource type="FontFile" uid="uid://cri6docnv8yii" path="res://view/font/VCR_OSD_MONO_1.001.ttf" id="2_ar056"]
+[ext_resource type="Texture2D" uid="uid://0bg2qa17xu1p" path="res://card/cardArt/dot7px.png" id="3_ar056"]
+[ext_resource type="Texture2D" uid="uid://djcya2sism8bn" path="res://card/cardArt/cardBase.png" id="3_jmuij"]
+
+[sub_resource type="FontVariation" id="FontVariation_jmuij"]
+base_font = ExtResource("2_ar056")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ory5u"]
+font = SubResource("FontVariation_jmuij")
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lgvil"]
+size = Vector2(124, 116)
+
+[node name="CardView" type="Control" unique_id=131491333]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("1_lgvil")
+
+[node name="cardName" type="Label" parent="." unique_id=391723599]
+z_index = 2
+custom_minimum_size = Vector2(105, 20)
+layout_mode = 0
+offset_left = -53.0
+offset_top = 83.0
+offset_right = 55.0
+offset_bottom = 103.0
+text = "MP Farmhand"
+label_settings = SubResource("LabelSettings_ory5u")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="mainCat" type="Sprite2D" parent="." unique_id=1464699758]
+modulate = Color(0, 0, 0, 1)
+z_index = 4
+position = Vector2(57.000004, -4)
+scale = Vector2(3, 3)
+texture = ExtResource("3_ar056")
+region_enabled = true
+region_rect = Rect2(0, 3, 4, 4)
+
+[node name="mainTag" type="Sprite2D" parent="." unique_id=369913406]
+z_index = 4
+position = Vector2(58.999996, 102)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("3_ar056")
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 7)
+
+[node name="Tag2" type="Sprite2D" parent="." unique_id=983837544]
+z_index = 4
+position = Vector2(58.999996, 91)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("3_ar056")
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 7)
+
+[node name="Tag3" type="Sprite2D" parent="." unique_id=1194090347]
+z_index = 4
+position = Vector2(59, 79.99999)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("3_ar056")
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 7)
+
+[node name="Tag4" type="Sprite2D" parent="." unique_id=1887653906]
+z_index = 4
+position = Vector2(58.999996, 69)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("3_ar056")
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 7)
+
+[node name="Tag5" type="Sprite2D" parent="." unique_id=1330456958]
+z_index = 4
+position = Vector2(59, 58.000008)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("3_ar056")
+region_enabled = true
+region_rect = Rect2(0, 0, 5, 7)
+
+[node name="cardBase" type="Sprite2D" parent="." unique_id=735255043]
+z_index = 1
+position = Vector2(0, 49)
+texture = ExtResource("3_jmuij")
+
+[node name="cardArt" type="Sprite2D" parent="." unique_id=2028204497]
+position = Vector2(0, 49)
+
+[node name="Area" type="Area2D" parent="." unique_id=1130239407]
+
+[node name="Collision" type="CollisionShape2D" parent="Area" unique_id=568011021]
+position = Vector2(0, 49)
+shape = SubResource("RectangleShape2D_lgvil")
+
+[connection signal="input_event" from="Area" to="." method="_on_area_input_event"]

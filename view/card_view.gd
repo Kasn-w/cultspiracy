@@ -1,0 +1,67 @@
+class_name cardView extends Control
+signal click(view:cardView)
+signal string(view:cardView)
+
+enum Cat { STRUCTURE, PERSON, OMEN }
+enum Tag { HARVEST, DEATH, GHOST, NIGHT, ANIMAL }
+var colorTag = {Tag.HARVEST : Color("#1cc200"),
+			Tag.DEATH : Color("#ba1200"),
+			Tag.GHOST : Color("#aa008b"),
+			Tag.NIGHT : Color("#2500c5"),
+			Tag.ANIMAL : Color("#f1ae00"),
+			}
+var colorCat = {Cat.STRUCTURE : Color("00aaccff"),
+				Cat.PERSON : Color("b46000ff"),
+				Cat.OMEN : Color("000000ff"),
+				}
+
+var card:CardInst
+var pull := false
+var offset: Vector2
+@onready var card_name: Label = $cardName
+@onready var card_art: Sprite2D = $cardArt
+
+var tag_arr := []
+@onready var main_tag: Sprite2D = $mainTag
+@onready var tag_2: Sprite2D = $Tag2
+@onready var tag_3: Sprite2D = $Tag3
+@onready var tag_4: Sprite2D = $Tag4
+@onready var tag_5: Sprite2D = $Tag5
+@onready var main_cat: Sprite2D = $mainCat
+
+func _init(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> void:
+	card = _card
+
+func setup(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> void:
+	card = _card
+	card_name.text = String(card.def.id)
+	card_art.texture = load(card.def.art)
+	tag_arr.append(main_tag)
+	tag_arr.append(tag_2)
+	tag_arr.append(tag_3)
+	tag_arr.append(tag_4)
+	tag_arr.append(tag_5)
+	
+	var count = 0
+	for tag in card.tags():
+		tag_arr[count].modulate = colorTag[tag]
+		count += 1
+		if count == 5:
+			break
+	main_cat.modulate = colorCat[card.def.category]
+
+func _process(delta: float) -> void:
+	if pull:
+		global_position = get_global_mouse_position() + offset
+
+func _on_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			offset = global_position - get_global_mouse_position()
+			pull = true
+			click.emit(self)
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			string.emit(self)
+	elif event is InputEventMouseButton and !event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			pull = false
