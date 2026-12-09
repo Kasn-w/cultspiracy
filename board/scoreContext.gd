@@ -65,4 +65,5 @@ func addBase(card: CardInst):
 	
 func finish():
 	_group()
-	pass
+	var result = ScoreResult.new()
+	return result

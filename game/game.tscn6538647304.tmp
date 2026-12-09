@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b03g8rfjitiuw"]
+
+[ext_resource type="Script" uid="uid://tagl0a6v3bkb" path="res://game/game.gd" id="1_vasa2"]
+[ext_resource type="Script" uid="uid://bmsqjtrxw35j1" path="res://game/view.gd" id="2_4fuuu"]
+[ext_resource type="PackedScene" uid="uid://de3dcqmay3y74" path="res://game/hud.tscn" id="2_h7iqs"]
+
+[sub_resource type="Gradient" id="Gradient_h7iqs"]
+colors = PackedColorArray(0.93200636, 0.6256941, 0.45003617, 1, 0.94754714, 0.6739782, 0.518584, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4fuuu"]
+gradient = SubResource("Gradient_h7iqs")
+
+[node name="Game" type="Node2D" unique_id=528323936]
+script = ExtResource("1_vasa2")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=405282289]
+visible = false
+z_index = -5
+position = Vector2(581, 333)
+scale = Vector2(4.6773043, 811.24255)
+texture = SubResource("GradientTexture1D_4fuuu")
+
+[node name="view" type="Control" parent="." unique_id=1205528716]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_4fuuu")
+
+[node name="Hud" parent="." unique_id=2103329994 instance=ExtResource("2_h7iqs")]
+
+[connection signal="string" from="view" to="." method="_on_view_string"]
