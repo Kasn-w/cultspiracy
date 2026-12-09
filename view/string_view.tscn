@@ -9,6 +9,9 @@ font = ExtResource("3_bohom")
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bohom"]
+size = Vector2(43, 20)
+
 [node name="StringView" type="Line2D" unique_id=1814796338]
 z_index = 100
 width = 5.0
@@ -36,3 +39,12 @@ text = "0000"
 label_settings = SubResource("LabelSettings_u3xa8")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Area" type="Area2D" parent="score" unique_id=380723962]
+position = Vector2(20, 12)
+
+[node name="Collision" type="CollisionShape2D" parent="score/Area" unique_id=1486586264]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_bohom")
+
+[connection signal="input_event" from="score/Area" to="." method="_on_area_input_event"]

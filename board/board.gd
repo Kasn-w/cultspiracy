@@ -39,7 +39,16 @@ func addString(pair: Array[CardInst]):
 		string.pop_back()
 		return false
 	return true
-	
+
+func removeCard(_card: CardInst):
+	card.erase(_card)
+
+func removeString(pair: Array[CardInst]):
+	for s in string:
+		if _checkPair(pair, s):
+			string.erase(s)
+			return
+
 func _checkPair(a:Array[CardInst],b:Array[CardInst]):
 	var flag := false
 	if b.has(a[0]) and b.has(a[1]):

@@ -14,13 +14,15 @@ func _add_test():
 	card_own.append(CardInst.new("res://card/cardDef/test.tres"))
 	card_own.append(CardInst.new("res://card/cardDef/test2.tres"))
 	card_own.append(CardInst.new("res://card/cardDef/test3.tres"))
+	card_own[0].fallen = true
+		
 
 func _test_onBoard():
 	cardV.updataBoard(board)
 
 func _ready() -> void:
 	board = Board.new()
-	board.budget = 3
+	board.budget = 5
 	fake_string = STRING_VIEW.instantiate()
 	add_child(fake_string)
 	fake_string.score.visible = false
@@ -65,3 +67,9 @@ func _on_view_string(view: cardView) -> void:
 			string_view.clear()
 		else:
 			string_view.pop_back()
+
+func _on_string_destroy(line: Line2D) -> void:
+	var pair : Array[CardInst] = [line.point[0].card, line.point[1].card]
+	board.removeString(pair)
+	line.queue_free()
+	cardV.updataBoard(board)

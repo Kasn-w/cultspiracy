@@ -38,3 +38,4 @@ script = ExtResource("2_dxrkv")
 [node name="Hud" parent="." unique_id=2103329994 instance=ExtResource("2_h7iqs")]
 
 [connection signal="string" from="view" to="." method="_on_view_string"]
+[connection signal="destroy" from="string" to="." method="_on_string_destroy"]

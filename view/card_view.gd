@@ -21,6 +21,7 @@ var offset: Vector2
 @onready var card_name: Label = $cardName
 @onready var card_art: Sprite2D = $cardArt
 @onready var score_label: Label = $score
+@onready var card_base: Sprite2D = $cardBase
 
 var tag_arr := []
 @onready var main_tag: Sprite2D = $mainTag
@@ -38,11 +39,18 @@ func setup(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> voi
 	card_name.text = String(card.def.id)
 	setScore(card.def.base)
 	card_art.texture = load(card.def.art)
+	if card.fallen:
+		card_base.modulate = Color("#383838")
+	
 	tag_arr.append(main_tag)
 	tag_arr.append(tag_2)
 	tag_arr.append(tag_3)
 	tag_arr.append(tag_4)
 	tag_arr.append(tag_5)
+	
+	for sp in tag_arr:
+		sp.modulate = card_base.modulate
+	score_label.modulate = card_base.modulate
 	
 	var count = 0
 	for tag in card.tags():
