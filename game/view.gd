@@ -1,5 +1,6 @@
 extends Control
 const CARD_VIEW = preload("uid://ba3xcya0kdj1h")
+signal cardClick(view:cardView)
 signal string(view:cardView)
 @onready var stringV: Control = $"../string"
 
@@ -27,10 +28,14 @@ func recheck():
 
 func calCard(perCard):
 	var currentCard := get_children().map(func (view:cardView): return view.card)
+	for v in get_children():
+		if !(board.card.has(v.card)):
+			v.queue_free()
 	for c in board.card:
 		if !(currentCard.has(c)):
 			addCard(c)
 		getCardView(c).setScore(perCard[c])
+	
 
 func addCard(card : CardInst):
 	var card_v = CARD_VIEW.instantiate()
@@ -45,6 +50,7 @@ func addCard(card : CardInst):
 func _on_click(view):
 	move_child(view, -1)
 	z_orderCal()
+	cardClick.emit(view)
 
 func _on_string(view):
 	string.emit(view)
@@ -73,4 +79,12 @@ func getCardView(target:CardInst):
 		if i.card == target:
 			return i
 			
-		
+func lightOn():
+	for i in get_children():
+		if i is cardView:
+			i.shadowOn()
+
+func lightOff():
+	for i in get_children():
+		if i is cardView:
+			i.shadowOff()

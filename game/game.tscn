@@ -1,18 +1,26 @@
 [gd_scene format=3 uid="uid://b03g8rfjitiuw"]
 
 [ext_resource type="Script" uid="uid://tagl0a6v3bkb" path="res://game/game.gd" id="1_vasa2"]
+[ext_resource type="Script" uid="uid://dh7t54xncecf5" path="res://game/flicker.gd" id="2_3vho3"]
 [ext_resource type="Script" uid="uid://bmsqjtrxw35j1" path="res://game/view.gd" id="2_4fuuu"]
 [ext_resource type="Script" uid="uid://bii7ousgqkdlm" path="res://game/string.gd" id="2_dxrkv"]
 [ext_resource type="PackedScene" uid="uid://de3dcqmay3y74" path="res://game/hud.tscn" id="2_h7iqs"]
+[ext_resource type="Texture2D" uid="uid://bxtew1fhyt64n" path="res://view/texture/board1.png" id="2_l8g03"]
+[ext_resource type="Script" uid="uid://dnrjivvvcmsii" path="res://game/noise.gd" id="3_j8tme"]
 [ext_resource type="Script" uid="uid://cnb4xk1u3vaob" path="res://game/cutscreen.gd" id="5_dakft"]
 [ext_resource type="FontFile" uid="uid://cri6docnv8yii" path="res://view/font/VCR_OSD_MONO_1.001.ttf" id="6_u5opy"]
 [ext_resource type="Script" uid="uid://dr3v31jxhidp2" path="res://game/sview.gd" id="7_u5opy"]
+[ext_resource type="Texture2D" uid="uid://bun35wmsosyra" path="res://view/texture/light.png" id="9_l8g03"]
 
-[sub_resource type="Gradient" id="Gradient_h7iqs"]
-colors = PackedColorArray(0.93200636, 0.6256941, 0.45003617, 1, 0.94754714, 0.6739782, 0.518584, 1)
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_l8g03"]
+noise_type = 3
+cellular_return_type = 5
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_4fuuu"]
-gradient = SubResource("Gradient_h7iqs")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j8tme"]
+width = 674
+height = 431
+noise = SubResource("FastNoiseLite_l8g03")
+seamless = true
 
 [sub_resource type="Gradient" id="Gradient_y36n6"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -32,12 +40,30 @@ size = Vector2(278, 662)
 [node name="Game" type="Node2D" unique_id=528323936]
 script = ExtResource("1_vasa2")
 
+[node name="Flicker" type="Timer" parent="." unique_id=792310206]
+wait_time = 5.0
+one_shot = true
+autostart = true
+script = ExtResource("2_3vho3")
+
 [node name="bg" type="Sprite2D" parent="." unique_id=405282289]
-visible = false
+modulate = Color(0.92156863, 0.84313726, 0.77254903, 1)
 z_index = -5
-position = Vector2(581, 333)
-scale = Vector2(4.6773043, 811.24255)
-texture = SubResource("GradientTexture1D_4fuuu")
+position = Vector2(580, 318)
+scale = Vector2(1.75898, 1.75898)
+texture = ExtResource("2_l8g03")
+region_rect = Rect2(-593, -367, 1775, 1173)
+
+[node name="noise" type="Sprite2D" parent="." unique_id=1188497587]
+modulate = Color(1, 1, 1, 0.12941177)
+z_index = -5
+texture_repeat = 2
+position = Vector2(580, 318)
+scale = Vector2(1.75898, 1.75898)
+texture = SubResource("NoiseTexture2D_j8tme")
+region_enabled = true
+region_rect = Rect2(7, 15, 669, 415)
+script = ExtResource("3_j8tme")
 
 [node name="view" type="Control" parent="." unique_id=1205528716]
 layout_mode = 3
@@ -59,6 +85,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("2_4fuuu")
 
 [node name="Hud" parent="." unique_id=2103329994 instance=ExtResource("2_h7iqs")]
 
@@ -73,23 +100,26 @@ script = ExtResource("5_dakft")
 [node name="Timer" type="Timer" parent="cutscreen" unique_id=542898647]
 one_shot = true
 
-[node name="blackBG" type="Sprite2D" parent="cutscreen" unique_id=18365401]
+[node name="CanvasLayer" type="CanvasLayer" parent="cutscreen" unique_id=1716555490]
+layer = 2
+visible = false
+
+[node name="blackBG" type="Sprite2D" parent="cutscreen/CanvasLayer" unique_id=18365401]
 position = Vector2(574, 323)
 scale = Vector2(18.9375, 11.09375)
 texture = SubResource("GradientTexture2D_l8g03")
 
-[node name="day" type="Label" parent="cutscreen" unique_id=1010695332]
+[node name="day" type="Label" parent="cutscreen/CanvasLayer" unique_id=1010695332]
 modulate = Color(1, 1, 1, 0)
-layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 336.0
-offset_top = 238.0
-offset_right = 776.0
-offset_bottom = 370.0
+offset_left = -220.0
+offset_top = -66.0
+offset_right = 220.0
+offset_bottom = 66.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "DAY 0"
@@ -97,20 +127,43 @@ label_settings = SubResource("LabelSettings_j8tme")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Sview" type="Control" parent="cutscreen" unique_id=870068157]
+[node name="Sview" type="Control" parent="cutscreen/CanvasLayer" unique_id=870068157]
+layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("7_u5opy")
 
 [node name="cardStore" type="Area2D" parent="." unique_id=1127909054]
-position = Vector2(1086, 327)
+z_index = -1
+position = Vector2(1042, 327)
 
 [node name="colision" type="CollisionShape2D" parent="cardStore" unique_id=1565029673]
 position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_dakft")
 
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=696985570]
+position = Vector2(605, -565)
+scale = Vector2(3.0338652, 2.8468184)
+color = Color(0.99999946, 0.98750275, 0.37014973, 1)
+energy = 1.4
+shadow_enabled = true
+shadow_color = Color(0.45882353, 0.3254902, 0.007843138, 0.23137255)
+shadow_filter_smooth = 5.0
+texture = ExtResource("9_l8g03")
+texture_scale = 4.76
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1250933814]
+color = Color(0.52906704, 0.52906656, 0.5290667, 1)
+
+[connection signal="timeout" from="Flicker" to="Flicker" method="_on_timeout"]
+[connection signal="cardClick" from="view" to="." method="_on_view_card_click"]
 [connection signal="string" from="view" to="." method="_on_view_string"]
 [connection signal="destroy" from="string" to="." method="_on_string_destroy"]
+[connection signal="cardClick" from="storeView" to="." method="_on_store_view_card_click"]
+[connection signal="string" from="storeView" to="." method="_on_store_view_string"]
+[connection signal="endDay" from="Hud" to="." method="_on_hud_end_day"]
+[connection signal="guide" from="Hud" to="." method="_on_hud_guide"]
+[connection signal="storage" from="Hud" to="." method="_on_hud_storage"]
 [connection signal="timeout" from="cutscreen/Timer" to="cutscreen" method="_on_timer_timeout"]
 [connection signal="area_entered" from="cardStore" to="." method="_on_card_store_area_entered"]

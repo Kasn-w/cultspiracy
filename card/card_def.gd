@@ -8,4 +8,5 @@ enum Tag { HARVEST, DEATH, GHOST, NIGHT, ANIMAL }
 @export var base_tags: Array[Tag]
 @export var base: int
 @export var cap: int = 3
+@export var effect_text: String
 @export var effect: Array[CardEffect]

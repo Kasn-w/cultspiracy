@@ -32,6 +32,10 @@ var tag_arr := []
 @onready var tag_5: Sprite2D = $Tag5
 @onready var main_cat: Sprite2D = $mainCat
 
+@onready var card_shadow: Sprite2D = $cardShadow
+@onready var shadow_base = card_shadow.position
+var light_pos := Vector2(576.0, -300.0)
+
 func _init(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> void:
 	card = _card
 
@@ -76,6 +80,9 @@ func recheck():
 func _process(delta: float) -> void:
 	if pull and pullable:
 		global_position = get_global_mouse_position() + offset
+	
+	var Loffset = (global_position - light_pos) * 0.03
+	card_shadow.position = shadow_base + get_global_transform().basis_xform_inv(Loffset)
 
 func _on_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
@@ -88,3 +95,9 @@ func _on_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> 
 	elif event is InputEventMouseButton and !event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			pull = false
+
+func shadowOn():
+	card_shadow.visible = true
+
+func shadowOff():
+	card_shadow.visible = false

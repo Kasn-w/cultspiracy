@@ -4,12 +4,12 @@
 [ext_resource type="FontFile" uid="uid://cri6docnv8yii" path="res://view/font/VCR_OSD_MONO_1.001.ttf" id="2_ar056"]
 [ext_resource type="Texture2D" uid="uid://0bg2qa17xu1p" path="res://card/cardArt/dot7px.png" id="3_ar056"]
 [ext_resource type="Texture2D" uid="uid://djcya2sism8bn" path="res://card/cardArt/cardBase.png" id="3_jmuij"]
+[ext_resource type="Texture2D" uid="uid://xcgfnswkn7qp" path="res://card/cardArt/shadow.png" id="3_ory5u"]
 
 [sub_resource type="FontVariation" id="FontVariation_jmuij"]
 base_font = ExtResource("2_ar056")
 
 [sub_resource type="LabelSettings" id="LabelSettings_ar056"]
-resource_local_to_scene = true
 font = SubResource("FontVariation_jmuij")
 font_size = 20
 font_color = Color(0, 0, 0, 1)
@@ -55,6 +55,12 @@ label_settings = SubResource("LabelSettings_ory5u")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="cardShadow" type="Sprite2D" parent="." unique_id=144518064]
+modulate = Color(1, 1, 1, 0.45882353)
+z_index = -1
+position = Vector2(0, 49)
+texture = ExtResource("3_ory5u")
 
 [node name="mainCat" type="Sprite2D" parent="." unique_id=1464699758]
 modulate = Color(0, 0, 0, 1)
