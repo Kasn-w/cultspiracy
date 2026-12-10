@@ -21,6 +21,8 @@ var startPoint : cardView
 
 @onready var bg: Sprite2D = $bg
 @onready var hud: Control = $Hud
+@onready var transition_bg: Sprite2D = $CanvasLayer/transitionBG
+var seleting := false
 
 func _add_test():
 	card_own.append(CardInst.new("res://card/cardDef/test.tres"))
@@ -39,6 +41,9 @@ func _ready() -> void:
 	fake_string = STRING_VIEW.instantiate()
 	add_child(fake_string)
 	fake_string.score.visible = false
+	var tween = create_tween()
+	tween.tween_property(transition_bg, "modulate", Color(0.0, 0.0, 0.0, 0.0), 1)
+	await tween.finished
 	start_day()
 
 func _process(delta: float) -> void:
@@ -104,21 +109,37 @@ func start_day():
 	for defPath in drawCards:
 		drawInst.append(CardInst.new(defPath))
 	board.budget = toDstring[day]
-	if day == 1:
-		cutscreen.newDay(day)
-	else: 
-		cutscreen.newDay(day, drawInst)
-	card_own.append_array(drawInst)
-	for c in drawInst:
-		board.addCard(c)
+	seleting = true
+	cutscreen.newDay(day, drawInst)
+
+func _on_cutscreen_selected(_selected: Array[CardInst]) -> void:
+	seleting = false
+	cutscreen.offAfterSelect()
+	card_own.append_array(_selected)
+	for c in _selected:
+		storeBoard.addCard(c)
+	store_view.updataBoard(storeBoard)
 	cardV.updataBoard(board)
 	hud.upDate(board)
 
 func end_day():
 	hud.clearCard()
+	if board.card.is_empty():
+		trust -= toDquota[day]
+		if (trust < 0):
+			fail()
+		else:
+			start_day()
+		return
 	var result := board.score()
+	var fallCard := fallen(result)
 	for effect in result.endOfDay:
 		pass
+	for c in card_own:
+		c.fallen = false
+	for c in fallCard:
+		c.fallen = true
+	
 	if !(result.total > toDquota[day]):
 		trust -= toDquota[day] - result.total
 	
@@ -127,10 +148,33 @@ func end_day():
 	else:
 		start_day()
 
+func fallen(result:ScoreResult) -> Array[CardInst]:
+	var fallcount = int(floor(card_own.size() / 3.0))
+	var temp : Array[CardInst] = []
+	var failsafe = 0
+	while temp.size() < fallcount and failsafe < 50:
+		failsafe += 1
+		var pick : CardInst = result.perCard.keys().pick_random()
+		if pick.fallen or result.perString.keys().filter(func(pair): return pair.has(pick)).is_empty():
+			continue
+		temp.append(pick)
+	
+	for c in result.perCard.keys():
+		if result.perString.keys().filter(func(pair): return pair.has(c)).is_empty():
+			continue
+		if c.fallen:
+			temp.append(c)
+	return temp
+
 func fail():
 	pass
 
 func _on_card_store_area_entered(area: Area2D) -> void:
+	if seleting:
+		var view = area.get_parent()
+		if view is cardView:
+			cutscreen._on_sview_string(view)
+		return
 	if !cardV.visible:
 		var view = area.get_parent()
 		if view is cardView:
@@ -188,6 +232,8 @@ func _disCardInfo(card: CardDef):
 func _on_view_card_click(view: cardView) -> void:
 	_disCardInfo(view.card.def)
 
-
 func _on_store_view_card_click(view: cardView) -> void:
+	_disCardInfo(view.card.def)
+
+func _on_sview_card_click(view: cardView) -> void:
 	_disCardInfo(view.card.def)

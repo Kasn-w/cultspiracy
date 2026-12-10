@@ -20,6 +20,7 @@ func updataBoard(_board:Board):
 	var result : ScoreResult = board.score()
 	calCard(result.perCard)
 	calString(result.perString)
+	recheck()
 
 func recheck():
 	for i in get_children():

@@ -41,41 +41,38 @@ func _init(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> voi
 
 func setup(_card:CardInst = CardInst.new("res://card/cardDef/test.tres"), _pullable := true) -> void:
 	card = _card
-	card_name.text = String(card.def.id)
-	setScore(card.def.base)
-	card_art.texture = load(card.def.art)
-	
-	if card.fallen:
-		card_base.modulate = Color("#383838")
-		score_label.modulate = card_base.modulate
-	if card.is_token:
-		score_label.label_settings.font_color = Color(1.0, 1.0, 1.0, 1.0)
-		score_label.label_settings.outline_color = Color("4f0079ff")
-		card_base.modulate = Color("4f0079ff")
-	
-	tag_arr.append(main_tag)
-	tag_arr.append(tag_2)
-	tag_arr.append(tag_3)
-	tag_arr.append(tag_4)
-	tag_arr.append(tag_5)
-	
-	for sp in tag_arr:
-		sp.modulate = card_base.modulate
-	
-	var count = 0
-	for tag in card.tags():
-		tag_arr[count].modulate = colorTag[tag]
-		count += 1
-		if count == 5:
-			break
-	main_cat.modulate = colorCat[card.def.category]
 	pullable = _pullable
+	card_name.text = String(card.def.id)
+	card_art.texture = load(card.def.art)
+	tag_arr = [main_tag, tag_2, tag_3, tag_4, tag_5]
+	main_cat.modulate = colorCat[card.def.category]
+	setScore(card.def.base)
+	recheck()
 
 func setScore(score:int):
 	score_label.text = str(score)
 
 func recheck():
-	setup(card)
+	var base_color := Color.WHITE
+	var label_color := Color.WHITE
+	if card.fallen:
+		base_color = Color("#383838")
+		label_color = base_color
+	if card.is_token:
+		base_color = Color("4f0079ff")
+		score_label.label_settings.font_color = Color(1.0, 1.0, 1.0, 1.0)
+		score_label.label_settings.outline_color = Color("4f0079ff")
+	card_base.modulate = base_color
+	score_label.modulate = label_color
+	
+	for sp in tag_arr:
+		sp.modulate = base_color
+	var count := 0
+	for tag in card.tags():
+		if count >= tag_arr.size():
+			break
+		tag_arr[count].modulate = colorTag[tag]
+		count += 1
 
 func _process(delta: float) -> void:
 	if pull and pullable:
