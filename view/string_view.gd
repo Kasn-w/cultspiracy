@@ -9,7 +9,9 @@ func _ready() -> void:
 
 func setup(view:Array[cardView], _score):
 	point = view
-	score.text = str(_score)
+	score.text = str(_score["Score"])
+	if (_score["time"] == 2):
+		default_color = Color(0.927, 0.789, 0.0, 1.0)
 	set_process(true)
 	
 func _process(delta: float) -> void:

@@ -1,14 +1,17 @@
 class_name ScoreContext extends RefCounted
+enum Cat { STRUCTURE, PERSON, OMEN }
 enum Tag { HARVEST, DEATH, GHOST, NIGHT, ANIMAL }
 
 var board: Board
 var neighbor: Dictionary
 var group: Dictionary
+var end_actions: Array[Dictionary] = []
 
 var base := {}
 var cap := {}
 var counts_fallen : Array[CardInst] = []
 var mult := 0.0
+var night_mult := 0.25
 
 func _init(_board: Board):
 	board = _board
@@ -82,26 +85,38 @@ func _searchGroup(tag, c:CardInst, store:Array):
 		store = _searchGroup(tag, n, store)
 	return store
 
-func addBase(card: CardInst):
-	pass
-	
+func addBase(card: CardInst, amount:int):
+	base[card] += amount
+
+func addCap(card: CardInst, amount:int):
+	cap[card] += amount
+
+func addMult(amount:float):
+	mult += amount
+
+func queue(action:Dictionary):
+	end_actions.append(action)
+
 func finish():
 	_group()
 	harvest_group()
 	death_group()
 	night_group()
+	ghost_group()
+	animal_group()
 	var result = ScoreResult.new()
 	result.mult = 1.0 + mult
 	result.perCard = base
 	for s in board.string:
 		var time = 1
+		var sum = base[s[0]] + base[s[1]]
 		if group["classic"].has(s):
 			time = 2
-		var sum = base[s[0]] + base[s[1]]
-		result.perString[s] = sum * time
+		result.perString[s] = {"Score":sum * time, "time":time}
 		result.chip += sum
 	result.total = result.chip * result.mult
 	result.bad = over_cap()
+	result.endOfDay = end_actions
 	return result
 
 func over_cap():
@@ -135,4 +150,26 @@ func night_group():
 		for c in g:
 			if !bonus.has(c.def.category):
 				bonus.append(c.def.category)
-	mult += (bonus.size() * 0.25)
+	mult += (bonus.size() * night_mult)
+
+func ghost_group():
+	var tag = []
+	for c in board.card.filter(func (c): return c.tags().has(Tag.GHOST)):
+		for n in neighbor[c]:
+			for t in n.tags():
+				if !tag.has(t):
+					tag.append(t)
+		if neighbor[c].size() > 0:
+			var categoryS = Cat.values().pick_random()
+			var tagS = tag.duplicate().pick_random()
+			queue({ "type": "spawn_token", "card": {"cat": categoryS, "tag": tagS}})
+		tag.clear()
+
+func animal_group():
+	var animal_arr : Array[CardInst] = []
+	for g in group[Tag.ANIMAL]:
+		for c in g:
+			if !animal_arr.has(c):
+				animal_arr.append(c)
+	if animal_arr.size() > 0:
+		queue({ "type": "protected", "amount": int(floor(animal_arr.size() / 2.0))})

@@ -6,3 +6,4 @@ var mult : float
 var perString : Dictionary
 var perCard : Dictionary
 var bad : Array[CardInst]
+var endOfDay : Array[Dictionary]
