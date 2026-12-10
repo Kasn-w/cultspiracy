@@ -16,6 +16,7 @@ var colorCat = {Cat.STRUCTURE : Color("00aaccff"),
 				}
 
 var card:CardInst
+var pullable : bool
 var pull := false
 var offset: Vector2
 @onready var card_name: Label = $cardName
@@ -34,13 +35,19 @@ var tag_arr := []
 func _init(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> void:
 	card = _card
 
-func setup(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> void:
+func setup(_card:CardInst = CardInst.new("res://card/cardDef/test.tres"), _pullable := true) -> void:
 	card = _card
 	card_name.text = String(card.def.id)
 	setScore(card.def.base)
 	card_art.texture = load(card.def.art)
+	
 	if card.fallen:
 		card_base.modulate = Color("#383838")
+		score_label.modulate = card_base.modulate
+	if card.is_token:
+		score_label.label_settings.font_color = Color(1.0, 1.0, 1.0, 1.0)
+		score_label.label_settings.outline_color = Color("4f0079ff")
+		card_base.modulate = Color("4f0079ff")
 	
 	tag_arr.append(main_tag)
 	tag_arr.append(tag_2)
@@ -50,7 +57,6 @@ func setup(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> voi
 	
 	for sp in tag_arr:
 		sp.modulate = card_base.modulate
-	score_label.modulate = card_base.modulate
 	
 	var count = 0
 	for tag in card.tags():
@@ -59,12 +65,16 @@ func setup(_card:CardInst = CardInst.new("res://card/cardDef/test.tres")) -> voi
 		if count == 5:
 			break
 	main_cat.modulate = colorCat[card.def.category]
+	pullable = _pullable
 
 func setScore(score:int):
 	score_label.text = str(score)
 
+func recheck():
+	setup(card)
+
 func _process(delta: float) -> void:
-	if pull:
+	if pull and pullable:
 		global_position = get_global_mouse_position() + offset
 
 func _on_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:

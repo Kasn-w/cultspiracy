@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://de3dcqmay3y74" path="res://game/hud.tscn" id="2_h7iqs"]
 [ext_resource type="Script" uid="uid://cnb4xk1u3vaob" path="res://game/cutscreen.gd" id="5_dakft"]
 [ext_resource type="FontFile" uid="uid://cri6docnv8yii" path="res://view/font/VCR_OSD_MONO_1.001.ttf" id="6_u5opy"]
+[ext_resource type="Script" uid="uid://dr3v31jxhidp2" path="res://game/sview.gd" id="7_u5opy"]
 
 [sub_resource type="Gradient" id="Gradient_h7iqs"]
 colors = PackedColorArray(0.93200636, 0.6256941, 0.45003617, 1, 0.94754714, 0.6739782, 0.518584, 1)
@@ -52,10 +53,16 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_dxrkv")
 
+[node name="storeView" type="Control" parent="." unique_id=1031884540]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="Hud" parent="." unique_id=2103329994 instance=ExtResource("2_h7iqs")]
 
 [node name="cutscreen" type="Control" parent="." unique_id=863656955]
-visible = false
 z_index = 1000
 layout_mode = 3
 anchors_preset = 0
@@ -94,6 +101,7 @@ vertical_alignment = 1
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("7_u5opy")
 
 [node name="cardStore" type="Area2D" parent="." unique_id=1127909054]
 position = Vector2(1086, 327)

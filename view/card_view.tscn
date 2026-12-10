@@ -9,6 +9,7 @@
 base_font = ExtResource("2_ar056")
 
 [sub_resource type="LabelSettings" id="LabelSettings_ar056"]
+resource_local_to_scene = true
 font = SubResource("FontVariation_jmuij")
 font_size = 20
 font_color = Color(0, 0, 0, 1)

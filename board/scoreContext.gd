@@ -65,7 +65,7 @@ func _group():
 			for ni in neighbor[n]:
 				if neighbor[ni].has(c):
 					if check.has(ni.def.category):
-						break
+						continue
 					cString.append_array(board.string.filter(func (x): return x.has(n) and x.has(ni)))
 					cString.append_array(board.string.filter(func (x): return x.has(ni) and x.has(c)))
 					check.append(ni.def.category)
@@ -113,7 +113,7 @@ func finish():
 		if group["classic"].has(s):
 			time = 2
 		result.perString[s] = {"Score":sum * time, "time":time}
-		result.chip += sum
+		result.chip += sum * time
 	result.total = result.chip * result.mult
 	result.bad = over_cap()
 	result.endOfDay = end_actions
@@ -161,7 +161,7 @@ func ghost_group():
 					tag.append(t)
 		if neighbor[c].size() > 0:
 			var categoryS = Cat.values().pick_random()
-			var tagS = tag.duplicate().pick_random()
+			var tagS = tag.duplicate().pick_random() if tag.size() > 0 else null
 			queue({ "type": "spawn_token", "card": {"cat": categoryS, "tag": tagS}})
 		tag.clear()
 

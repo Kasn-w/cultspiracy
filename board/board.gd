@@ -42,6 +42,8 @@ func addString(pair: Array[CardInst]):
 
 func removeCard(_card: CardInst):
 	card.erase(_card)
+	for s in string.filter(func(pair): return pair.has(_card)):
+		removeString(s)
 
 func removeString(pair: Array[CardInst]):
 	for s in string:

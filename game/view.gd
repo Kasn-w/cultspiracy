@@ -20,6 +20,11 @@ func updataBoard(_board:Board):
 	calCard(result.perCard)
 	calString(result.perString)
 
+func recheck():
+	for i in get_children():
+		if i is cardView:
+			i.recheck()
+
 func calCard(perCard):
 	var currentCard := get_children().map(func (view:cardView): return view.card)
 	for c in board.card:
@@ -33,7 +38,7 @@ func addCard(card : CardInst):
 	card_v.click.connect(_on_click)
 	card_v.string.connect(_on_string)
 	card_v.setup(card)
-	card_v.global_position = Vector2(randf_range(300,900), randf_range(200,300))
+	card_v.global_position = Vector2(randf_range(200, 700), randf_range(200,448))
 	card_v.rotation_degrees  = clamp(randfn(0.0, 6.0), -10, 10)
 	z_orderCal()
 

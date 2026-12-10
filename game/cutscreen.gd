@@ -6,11 +6,11 @@ extends Control
 
 var cards:Array[CardInst]
 
-func newDay(_day:int, _cards = null):
+func newDay(_day:int, _cards:Array[CardInst] = []):
 	day.text = "DAY " + str(_day)
-	if _cards != null:
+	if _cards.size() > 0:
 		cards = _cards
-	await on(self, 0.8).finished
+	await on(self, 0.1).finished
 	await get_tree().create_timer(0.2).timeout
 	await on(day, 0.4).finished
 	timer.start(1)
@@ -30,6 +30,6 @@ func _on_timer_timeout() -> void:
 	tween.tween_property(day, "modulate", Color(0.0, 0.0, 0.0, 0.0), 0.8)
 	await tween.finished
 	if !cards.is_empty():
-		pass
+		off(self, 0.8)
 	else:
 		off(self, 0.8)
