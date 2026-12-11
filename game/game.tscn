@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://dnrjivvvcmsii" path="res://game/noise.gd" id="3_j8tme"]
 [ext_resource type="Script" uid="uid://cnb4xk1u3vaob" path="res://game/cutscreen.gd" id="5_dakft"]
 [ext_resource type="FontFile" uid="uid://cri6docnv8yii" path="res://view/font/VCR_OSD_MONO_1.001.ttf" id="6_u5opy"]
+[ext_resource type="Texture2D" uid="uid://co218r3b3pkol" path="res://view/ui/doneBT.png" id="9_3vho3"]
 [ext_resource type="Texture2D" uid="uid://bun35wmsosyra" path="res://view/texture/light.png" id="9_l8g03"]
 
 [sub_resource type="Gradient" id="Gradient_y36n6"]
@@ -28,6 +29,15 @@ width = 674
 height = 431
 noise = SubResource("FastNoiseLite_l8g03")
 seamless = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qf6n1"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vsp63"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b686c"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_j8tme"]
 font = ExtResource("6_u5opy")
@@ -53,7 +63,7 @@ scale = Vector2(18.9375, 11.09375)
 texture = SubResource("GradientTexture2D_l8g03")
 
 [node name="Flicker" type="Timer" parent="." unique_id=792310206]
-wait_time = 5.0
+wait_time = 10.0
 one_shot = true
 autostart = true
 script = ExtResource("2_3vho3")
@@ -120,6 +130,17 @@ position = Vector2(574, 323)
 scale = Vector2(18.9375, 11.09375)
 texture = SubResource("GradientTexture2D_l8g03")
 
+[node name="doneBT" type="Button" parent="cutscreen/CanvasLayer" unique_id=1250998024]
+offset_left = 736.0
+offset_top = 552.0
+offset_right = 814.0
+offset_bottom = 600.0
+theme_override_colors/icon_hover_color = Color(1.1638972, 1.1638972, 1.1638972, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_qf6n1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vsp63")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b686c")
+icon = ExtResource("9_3vho3")
+
 [node name="day" type="Label" parent="cutscreen/CanvasLayer" unique_id=1010695332]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
@@ -150,6 +171,13 @@ label_settings = SubResource("LabelSettings_3vho3")
 horizontal_alignment = 1
 autowrap_mode = 3
 
+[node name="fallView" type="Control" parent="cutscreen/CanvasLayer" unique_id=992937194]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_4fuuu")
+
 [node name="Sview" type="Control" parent="cutscreen/CanvasLayer" unique_id=870068157]
 layout_mode = 3
 anchors_preset = 0
@@ -158,6 +186,7 @@ offset_bottom = 40.0
 script = ExtResource("2_4fuuu")
 
 [node name="string" type="Control" parent="cutscreen/CanvasLayer" unique_id=1535988966]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -203,6 +232,9 @@ color = Color(0.52906704, 0.52906656, 0.5290667, 1)
 [connection signal="storage" from="Hud" to="." method="_on_hud_storage"]
 [connection signal="selected" from="cutscreen" to="." method="_on_cutscreen_selected"]
 [connection signal="timeout" from="cutscreen/Timer" to="cutscreen" method="_on_timer_timeout"]
+[connection signal="pressed" from="cutscreen/CanvasLayer/doneBT" to="cutscreen" method="_on_done_bt_pressed"]
+[connection signal="cardClick" from="cutscreen/CanvasLayer/fallView" to="." method="_on_fall_view_card_click"]
+[connection signal="string" from="cutscreen/CanvasLayer/fallView" to="cutscreen" method="_on_fall_view_string"]
 [connection signal="cardClick" from="cutscreen/CanvasLayer/Sview" to="." method="_on_sview_card_click"]
 [connection signal="string" from="cutscreen/CanvasLayer/Sview" to="cutscreen" method="_on_sview_string"]
 [connection signal="area_entered" from="cardStore" to="." method="_on_card_store_area_entered"]

@@ -44,6 +44,12 @@ func draw(amount:int, pile:Array) -> Array:
 		pile.erase(pick)
 	return temp
 
+func drawNormal():
+	if drawPile["normal"].size() > 0:
+		return draw(1, drawPile["normal"])
+	else:
+		return draw(1, drawPile["discard"])
+
 func drawDay(day:int):
 	var temp = []
 	if day == 1:
@@ -51,21 +57,28 @@ func drawDay(day:int):
 		drawPile["normal"].append_array(drawPile["starter"])
 	elif day < 5:
 		for i in range(3):
-			if randf() > 0.9:
-				temp.append_array(draw(1, drawPile["rare"]))
+			if drawPile["rare"].size() > 0:
+				if randf() > 0.9:
+					temp.append_array(draw(1, drawPile["rare"]))
+				else:
+					temp.append_array(drawNormal())
 			else:
-				temp.append_array(draw(1, drawPile["normal"]))
+				temp.append_array(drawNormal())
 	elif day < 7:
-		temp.append_array(draw(2, drawPile["normal"]))
+		for i in range(2):
+			temp.append_array(drawNormal())
 		if drawPile["rare"].size() > 0:
 			temp.append_array(draw(1, drawPile["rare"]))
-		else: temp.append_array(draw(1, drawPile["normal"]))
+		else: temp.append_array(drawNormal())
 	elif day == 7:
 		temp.append_array(drawPile["ending"])
 	return temp
 
 func addToDiscard(cards:Array):
 	drawPile["discard"].append_array(cards)
+
+func removeFromDiscard(cards:CardDef):
+	drawPile["discard"].erase(cards.resource_path)
 
 func seeDiscard() -> Array:
 	return drawPile["discard"]

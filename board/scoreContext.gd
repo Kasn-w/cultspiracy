@@ -59,7 +59,7 @@ func _group():
 		var cString := []
 		for n in neighbor[c]:
 			if check.has(n.def.category):
-				break
+				continue
 			cString.append_array(board.string.filter(func (x): return x.has(c) and x.has(n)))
 			check.append(n.def.category)
 			for ni in neighbor[n]:

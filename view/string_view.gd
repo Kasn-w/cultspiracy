@@ -18,6 +18,9 @@ func _process(delta: float) -> void:
 	points = PackedVector2Array([point[0].global_position, point[1].global_position])
 	update_label()
 
+func recheck(_score):
+	score.text = str(_score["Score"])
+
 func update_label() -> void:
 	if get_point_count() < 2:
 		return

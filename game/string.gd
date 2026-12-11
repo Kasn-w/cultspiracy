@@ -11,6 +11,6 @@ func addString(view:Array[cardView], score):
 	add_child(nString)
 	nString.setup(view, score)
 	nString.destroy.connect(_on_destroy)
-	
+
 func _on_destroy(line:Line2D):
 	destroy.emit(line)

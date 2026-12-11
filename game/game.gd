@@ -22,7 +22,12 @@ var startPoint : cardView
 @onready var bg: Sprite2D = $bg
 @onready var hud: Control = $Hud
 @onready var transition_bg: Sprite2D = $CanvasLayer/transitionBG
-var seleting := false
+var inCutscreen := false
+
+#endday
+var Endresult : ScoreResult
+var EndfallCard : Array[CardInst]
+var Endprotected := 0
 
 func _add_test():
 	card_own.append(CardInst.new("res://card/cardDef/test.tres"))
@@ -102,27 +107,49 @@ func _on_string_destroy(line: Line2D) -> void:
 	hud.upDate(board)
 
 func start_day():
+	inCutscreen = true
 	day += 1
 	hud.newDay(toDquota[day], toDstring[day], trust)
 	var drawCards = pool.drawDay(day)
 	var drawInst : Array[CardInst] = []
+	pool.addToDiscard(drawCards)
 	for defPath in drawCards:
 		drawInst.append(CardInst.new(defPath))
 	board.budget = toDstring[day]
-	seleting = true
 	cutscreen.newDay(day, drawInst)
 
-func _on_cutscreen_selected(_selected: Array[CardInst]) -> void:
-	seleting = false
-	cutscreen.offAfterSelect()
-	card_own.append_array(_selected)
-	for c in _selected:
-		storeBoard.addCard(c)
-	store_view.updataBoard(storeBoard)
-	cardV.updataBoard(board)
-	hud.upDate(board)
+func _on_cutscreen_selected(_selected: Array[CardInst], sel:bool) -> void:
+	inCutscreen = false
+	if sel:
+		cutscreen.offAfterSelect()
+		card_own.append_array(_selected)
+		for c in _selected:
+			pool.removeFromDiscard(c.def)
+			storeBoard.addCard(c)
+		store_view.updataBoard(storeBoard, false)
+		cardV.updataBoard(board)
+		hud.upDate(board)
+	else:
+		for i in _selected:
+			EndfallCard.erase(i)
+		await cutscreen.offAfterSelectFallen()
+		_endFinish()
+
+func _endFinish():
+	for c in card_own:
+		c.fallen = false
+	for c in EndfallCard:
+		c.fallen = true
+	if !(Endresult.total > toDquota[day]):
+		trust -= toDquota[day] - Endresult.total
+	if (trust < 0):
+		fail()
+	else:
+		start_day()
 
 func end_day():
+	inCutscreen = true
+	await cutscreen.onBlackScreen()
 	hud.clearCard()
 	if board.card.is_empty():
 		trust -= toDquota[day]
@@ -131,22 +158,18 @@ func end_day():
 		else:
 			start_day()
 		return
-	var result := board.score()
-	var fallCard := fallen(result)
-	for effect in result.endOfDay:
-		pass
-	for c in card_own:
-		c.fallen = false
-	for c in fallCard:
-		c.fallen = true
+	Endresult = board.score()
+	EndfallCard = fallen(Endresult)
+	Endprotected = 0
 	
-	if !(result.total > toDquota[day]):
-		trust -= toDquota[day] - result.total
+	for effect in Endresult.endOfDay:
+		if effect["type"] == "protected":
+			Endprotected = effect["amount"]
 	
-	if (trust < 0):
-		fail()
+	if Endprotected > 0:
+		cutscreen.endDay(EndfallCard, Endprotected)
 	else:
-		start_day()
+		_endFinish()
 
 func fallen(result:ScoreResult) -> Array[CardInst]:
 	var fallcount = int(floor(card_own.size() / 3.0))
@@ -170,7 +193,7 @@ func fail():
 	pass
 
 func _on_card_store_area_entered(area: Area2D) -> void:
-	if seleting:
+	if inCutscreen:
 		var view = area.get_parent()
 		if view is cardView:
 			cutscreen._on_sview_string(view)
@@ -183,14 +206,14 @@ func _on_card_store_area_entered(area: Area2D) -> void:
 			cardV.updataBoard(board)
 			hud.upDate(board)
 			view.queue_free()
-			store_view.updataBoard(storeBoard)
+			store_view.updataBoard(storeBoard, false)
 		return
 	var view = area.get_parent()
 	if view is cardView:
 		board.removeCard(view.card)
 		if !view.card.is_token:
 			storeBoard.addCard(view.card)
-			store_view.updataBoard(storeBoard)
+			store_view.updataBoard(storeBoard, false)
 		view.queue_free()
 	cardV.updataBoard(board)
 	hud.upDate(board)
@@ -208,7 +231,7 @@ func toggle_store():
 
 func _on_store_view_string(view: cardView) -> void:
 	storeBoard.removeCard(view.card)
-	store_view.updataBoard(storeBoard)
+	store_view.updataBoard(storeBoard, false)
 	
 	board.addCard(view.card)
 	cardV.updataBoard(board)
@@ -216,11 +239,13 @@ func _on_store_view_string(view: cardView) -> void:
 
 
 func _on_hud_storage() -> void:
-	toggle_store()
+	if !inCutscreen:
+		toggle_store()
 
 
 func _on_hud_end_day() -> void:
-	end_day()
+	if !inCutscreen:
+		end_day()
 
 
 func _on_hud_guide() -> void:
@@ -236,4 +261,7 @@ func _on_store_view_card_click(view: cardView) -> void:
 	_disCardInfo(view.card.def)
 
 func _on_sview_card_click(view: cardView) -> void:
+	_disCardInfo(view.card.def)
+
+func _on_fall_view_card_click(view: cardView) -> void:
 	_disCardInfo(view.card.def)

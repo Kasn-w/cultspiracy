@@ -15,11 +15,12 @@ func clear():
 	for i in get_children():
 		i.queue_free()
 
-func updataBoard(_board:Board):
+func updataBoard(_board:Board, _string := true):
 	board = _board
 	var result : ScoreResult = board.score()
 	calCard(result.perCard)
-	calString(result.perString)
+	if _string:
+		calString(result.perString)
 	recheck()
 
 func recheck():
