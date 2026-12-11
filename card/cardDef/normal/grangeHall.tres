@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://6iatgpajkwf6"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_jlmx6"]
+[ext_resource type="Script" uid="uid://djbxif0uhm45v" path="res://card/effect/GrangeHall.gd" id="2_ij4qh"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="2_mhvsx"]
+
+[sub_resource type="Resource" id="Resource_e7g2r"]
+script = ExtResource("2_ij4qh")
+layer = 5
+metadata/_custom_type_script = "uid://djbxif0uhm45v"
+
+[resource]
+script = ExtResource("2_mhvsx")
+id = &"Grange Hall"
+art = "res://card/cardArt/testArt.png"
+base_tags = Array[int]([0])
+base = 3
+effect_text = "At the start of the next day, permanently gain all subtags among connected cards"
+effect = Array[ExtResource("1_jlmx6")]([SubResource("Resource_e7g2r")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

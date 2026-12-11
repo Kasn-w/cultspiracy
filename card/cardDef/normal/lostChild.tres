@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://dgj8attlpngsh"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_teugt"]
+[ext_resource type="Script" uid="uid://q2javefvvhb8" path="res://card/effect/BaseScaling.gd" id="2_fcsic"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_6cytk"]
+[ext_resource type="Script" uid="uid://dmmmcpiubates" path="res://card/effect/CapScaling.gd" id="3_wx3vk"]
+
+[sub_resource type="Resource" id="Resource_e8r8c"]
+script = ExtResource("2_fcsic")
+toSelf = true
+amount = 3
+targetTag = Array[int]([2])
+layer = 2
+metadata/_custom_type_script = "uid://q2javefvvhb8"
+
+[sub_resource type="Resource" id="Resource_beded"]
+script = ExtResource("3_wx3vk")
+toSelf = true
+amount = 1
+targetTag = Array[int]([2])
+layer = 1
+metadata/_custom_type_script = "uid://dmmmcpiubates"
+
+[resource]
+script = ExtResource("3_6cytk")
+id = &"Lost Child"
+art = "res://card/cardArt/testArt.png"
+category = 1
+base_tags = Array[int]([2])
+base = 2
+effect_text = "+1 cap and +3 base point per Ghost connected "
+effect = Array[ExtResource("1_teugt")]([SubResource("Resource_e8r8c"), SubResource("Resource_beded")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

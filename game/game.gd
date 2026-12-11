@@ -26,7 +26,7 @@ var inCutscreen := false
 
 #endday
 var Endresult : ScoreResult
-var EndfallCard : Array[CardInst]
+var EndfallCard : Dictionary
 var Endprotected := 0
 
 func _add_test():
@@ -40,14 +40,14 @@ func _test_onBoard():
 
 func _ready() -> void:
 	pool = cardPool.new()
-	pool.test()
+	#pool.test()
 	board = Board.new()
 	storeBoard = Board.new()
 	fake_string = STRING_VIEW.instantiate()
 	add_child(fake_string)
 	fake_string.score.visible = false
 	var tween = create_tween()
-	tween.tween_property(transition_bg, "modulate", Color(0.0, 0.0, 0.0, 0.0), 1)
+	tween.tween_property(transition_bg, "modulate", Color(0.0, 0.0, 0.0, 0.0), 1.3)
 	await tween.finished
 	start_day()
 
@@ -131,14 +131,17 @@ func _on_cutscreen_selected(_selected: Array[CardInst], sel:bool) -> void:
 		hud.upDate(board)
 	else:
 		for i in _selected:
-			EndfallCard.erase(i)
+			EndfallCard["new"].erase(i)
 		await cutscreen.offAfterSelectFallen()
 		_endFinish()
 
 func _endFinish():
 	for c in card_own:
 		c.fallen = false
-	for c in EndfallCard:
+	
+	for c in EndfallCard["new"]:
+		c.fallen = true
+	for c in EndfallCard["old"]:
 		c.fallen = true
 	if !(Endresult.total > toDquota[day]):
 		trust -= toDquota[day] - Endresult.total
@@ -161,36 +164,59 @@ func end_day():
 	Endresult = board.score()
 	EndfallCard = fallen(Endresult)
 	Endprotected = 0
+	for token in Endresult.perCard.keys().filter(func(c): return c.is_token):
+		if (Endresult.perString.keys().filter(func(pair): return pair.has(token))).is_empty():
+			board.removeCard(token)
 	
 	for effect in Endresult.endOfDay:
 		if effect["type"] == "protected":
 			Endprotected = effect["amount"]
-	
+		elif effect["type"] == "spawn_token":
+			var token : CardInst
+			if effect["card"]["cat"] == 0:
+				token = CardInst.new("res://card/cardDef/token/ghost_structure.tres")
+			elif effect["card"]["cat"] == 1:
+				token = CardInst.new("res://card/cardDef/token/ghost_person.tres")
+			else:
+				token = CardInst.new("res://card/cardDef/token/ghost_omen.tres")
+			token.is_token = true
+			token.extra_tags.append(effect["card"]["tag"])
+			board.addCard(token)
+			
 	if Endprotected > 0:
-		cutscreen.endDay(EndfallCard, Endprotected)
+		cutscreen.endDay(EndfallCard["new"], Endprotected)
 	else:
 		_endFinish()
 
-func fallen(result:ScoreResult) -> Array[CardInst]:
-	var fallcount = int(floor(card_own.size() / 3.0))
-	var temp : Array[CardInst] = []
+func fallen(result:ScoreResult) -> Dictionary:
+	var fallcount = int(floor(card_own.size() / 4.0))
+	if fallcount < 1: fallcount = 1
+	var temp := {}
+	var new : Array[CardInst] = []
+	var old : Array[CardInst] = []
 	var failsafe = 0
-	while temp.size() < fallcount and failsafe < 50:
+	while new.size() < fallcount and failsafe < 50:
 		failsafe += 1
 		var pick : CardInst = result.perCard.keys().pick_random()
-		if pick.fallen or result.perString.keys().filter(func(pair): return pair.has(pick)).is_empty():
+		if pick.fallen or result.perString.keys().filter(func(pair): return pair.has(pick)).is_empty() or pick.def.id == &"Black Dog":
 			continue
-		temp.append(pick)
+		if !(new.has(pick)):
+			new.append(pick)
 	
 	for c in result.perCard.keys():
 		if result.perString.keys().filter(func(pair): return pair.has(c)).is_empty():
 			continue
 		if c.fallen:
-			temp.append(c)
+			old.append(c)
+	temp["new"] = new
+	temp["old"] = old
 	return temp
 
 func fail():
-	pass
+	var tween = create_tween()
+	tween.tween_property(transition_bg, "modulate", Color(0.0, 0.0, 0.0, 1.0), 0.8)
+	await tween.finished
+	get_tree().change_scene_to_file("res://transition/fail.tscn")
 
 func _on_card_store_area_entered(area: Area2D) -> void:
 	if inCutscreen:

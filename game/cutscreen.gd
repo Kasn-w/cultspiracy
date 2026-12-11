@@ -114,6 +114,7 @@ func _on_fall_view_string(view: cardView) -> void:
 	
 func endDay(fallen : Array,_protect:= 0):
 	toggle_selected(false)
+	resetBoard()
 	protect = _protect
 	picktxt.text = "Protect up to " + str(protect) + " cards from FALL OFF\nby RightClick or Store it"
 	picktxt.modulate = Color("ffffffff")

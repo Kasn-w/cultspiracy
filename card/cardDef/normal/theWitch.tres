@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://tgn7mtqwlpkj"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_iqo5i"]
+[ext_resource type="Script" uid="uid://bl6jet44yyb2o" path="res://card/effect/TheWitch.gd" id="2_iqo5i"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_t513o"]
+
+[sub_resource type="Resource" id="Resource_5ii61"]
+script = ExtResource("2_iqo5i")
+layer = 5
+metadata/_custom_type_script = "uid://bl6jet44yyb2o"
+
+[resource]
+script = ExtResource("3_t513o")
+id = &"The Witch"
+art = "res://card/cardArt/testArt.png"
+category = 1
+base_tags = Array[int]([3])
+base = 3
+effect_text = "At the start of the next day, permanently add all subtag among connected cards to 1 random connected card"
+effect = Array[ExtResource("1_iqo5i")]([SubResource("Resource_5ii61")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

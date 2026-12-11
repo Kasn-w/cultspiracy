@@ -10,6 +10,7 @@
 base_font = ExtResource("2_ar056")
 
 [sub_resource type="LabelSettings" id="LabelSettings_ar056"]
+resource_local_to_scene = true
 font = SubResource("FontVariation_jmuij")
 font_size = 20
 font_color = Color(0, 0, 0, 1)
@@ -50,7 +51,7 @@ offset_left = -53.0
 offset_top = 83.0
 offset_right = 55.0
 offset_bottom = 103.0
-text = "MP Farmhand"
+text = "The Witch"
 label_settings = SubResource("LabelSettings_ory5u")
 horizontal_alignment = 1
 vertical_alignment = 1

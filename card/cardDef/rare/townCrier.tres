@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://cevbsricdgopo"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_uovsq"]
+[ext_resource type="Script" uid="uid://b6qvyg02ukoh8" path="res://card/effect/NightMult.gd" id="2_uovsq"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_blwpn"]
+
+[sub_resource type="Resource" id="Resource_iool0"]
+script = ExtResource("2_uovsq")
+amount = 0.5
+layer = 4
+metadata/_custom_type_script = "uid://b6qvyg02ukoh8"
+
+[resource]
+script = ExtResource("3_blwpn")
+id = &"Town Crier"
+art = "res://card/cardArt/testArt.png"
+category = 1
+base_tags = Array[int]([3])
+base = 2
+effect_text = "Night group bonus is now +0.5 mult per Night card with difference Category instead of +0.25"
+effect = Array[ExtResource("1_uovsq")]([SubResource("Resource_iool0")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

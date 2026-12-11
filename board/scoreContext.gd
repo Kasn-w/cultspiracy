@@ -94,6 +94,9 @@ func addCap(card: CardInst, amount:int):
 func addMult(amount:float):
 	mult += amount
 
+func addCountFallen(card: CardInst):
+	counts_fallen.append(card)
+
 func queue(action:Dictionary):
 	end_actions.append(action)
 
@@ -128,7 +131,7 @@ func over_cap():
 
 func harvest_group():
 	for g in group[Tag.HARVEST]:
-		var bonus = g.size()
+		var bonus = g.size() * 2
 		for c in g:
 			if !c.fallen:
 				base[c] += bonus
@@ -155,6 +158,8 @@ func night_group():
 func ghost_group():
 	var tag = []
 	for c in board.card.filter(func (c): return c.tags().has(Tag.GHOST)):
+		if c.is_token:
+			continue
 		for n in neighbor[c]:
 			for t in n.tags():
 				if !tag.has(t):

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://cr8eqpeg87g85"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_ftjof"]
+[ext_resource type="Script" uid="uid://ckf1t8qt88epk" path="res://card/effect/MultScaling.gd" id="2_83afl"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_1b03q"]
+
+[sub_resource type="Resource" id="Resource_lrkyy"]
+script = ExtResource("2_83afl")
+amount = 0.5
+targetTag = Array[int]([0, 1, 2, 3, 4])
+layer = 4
+metadata/_custom_type_script = "uid://ckf1t8qt88epk"
+
+[resource]
+script = ExtResource("3_1b03q")
+id = &"Crossroads"
+art = "res://card/cardArt/testArt.png"
+base = 1
+effect_text = "+0.5 mult per different subtags among connected cards"
+effect = Array[ExtResource("1_ftjof")]([SubResource("Resource_lrkyy")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

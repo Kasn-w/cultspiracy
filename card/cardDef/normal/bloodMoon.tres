@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://ds75kjmnmaxws"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_d8ide"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_fjsx7"]
+
+[resource]
+script = ExtResource("3_fjsx7")
+id = &"Blood Moon"
+art = "res://card/cardArt/testArt.png"
+category = 2
+base_tags = Array[int]([3])
+base = 20
+cap = 1
+effect_text = "This card have cap 1 card"
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

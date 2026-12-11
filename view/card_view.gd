@@ -63,6 +63,7 @@ func recheck():
 		score_label.label_settings.font_color = Color(1.0, 1.0, 1.0, 1.0)
 		score_label.label_settings.outline_color = Color("4f0079ff")
 	card_base.modulate = base_color
+	card_art.modulate = base_color
 	score_label.modulate = label_color
 	
 	for sp in tag_arr:

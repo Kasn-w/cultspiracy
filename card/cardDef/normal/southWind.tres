@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://ce50dfjjcw3g"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_fo2x8"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="2_3wosc"]
+[ext_resource type="Script" uid="uid://di6xb0wvrbgrm" path="res://card/effect/SouthWind.gd" id="2_yvbym"]
+
+[sub_resource type="Resource" id="Resource_ldijp"]
+script = ExtResource("2_yvbym")
+layer = 5
+metadata/_custom_type_script = "uid://di6xb0wvrbgrm"
+
+[resource]
+script = ExtResource("2_3wosc")
+id = &"South Wind"
+art = "res://card/cardArt/testArt.png"
+category = 2
+base_tags = Array[int]([0])
+base = 2
+effect_text = "At the start of the next day, permanently add Harvest subtag to one random card on the board that does not have it"
+effect = Array[ExtResource("1_fo2x8")]([SubResource("Resource_ldijp")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

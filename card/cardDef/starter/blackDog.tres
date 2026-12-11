@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://b10w1annvb080"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_uvp6l"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_xia2w"]
+
+[resource]
+script = ExtResource("3_xia2w")
+id = &"Black Dog"
+art = "res://card/cardArt/testArt.png"
+category = 2
+base_tags = Array[int]([4])
+base = 2
+effect_text = "Never FALL OFF"
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

@@ -11,13 +11,19 @@ var testPile := [
 var drawPile := {
 	"starter" : {
 		"Struture" : [
-			
+			"res://card/cardDef/starter/barn.tres",
+			"res://card/cardDef/starter/oldWell.tres",
+			"res://card/cardDef/starter/scarecrow.tres"
 		],
 		"Person" : [
-			
+			"res://card/cardDef/starter/mpFarmhand.tres",
+			"res://card/cardDef/starter/oldFarmer.tres",
+			"res://card/cardDef/starter/window.tres"
 		],
 		"Omen" : [
-			
+			"res://card/cardDef/starter/blackDog.tres",
+			"res://card/cardDef/starter/clowFlock.tres",
+			"res://card/cardDef/starter/deadCalf.tres"
 		]
 	},
 	"normal" : [
@@ -53,8 +59,12 @@ func drawNormal():
 func drawDay(day:int):
 	var temp = []
 	if day == 1:
-		temp.append_array(draw(3, drawPile["starter"]))
-		drawPile["normal"].append_array(drawPile["starter"])
+		temp.append_array(draw(1, drawPile["starter"]["Struture"]))
+		temp.append_array(draw(1, drawPile["starter"]["Person"]))
+		temp.append_array(draw(1, drawPile["starter"]["Omen"]))
+		drawPile["normal"].append_array(drawPile["starter"]["Struture"])
+		drawPile["normal"].append_array(drawPile["starter"]["Person"])
+		drawPile["normal"].append_array(drawPile["starter"]["Omen"])
 	elif day < 5:
 		for i in range(3):
 			if drawPile["rare"].size() > 0:

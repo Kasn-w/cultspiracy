@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://chhdfcwmt8acc"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_yo6ba"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_sl5d1"]
+
+[resource]
+script = ExtResource("3_sl5d1")
+id = &"MP Farmhand"
+art = "res://card/cardArt/testArt.png"
+category = 1
+base_tags = Array[int]([2])
+base = 1
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

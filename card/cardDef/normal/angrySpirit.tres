@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://cqnbs4vh5o1dn"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_hbrv8"]
+[ext_resource type="Script" uid="uid://ofcto7or2uwx" path="res://card/effect/CountAsFallen.gd" id="2_u6mwy"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_ev5t8"]
+
+[sub_resource type="Resource" id="Resource_vm2vk"]
+script = ExtResource("2_u6mwy")
+all = true
+targetTag = Array[int]([2])
+layer = 1
+metadata/_custom_type_script = "uid://ofcto7or2uwx"
+
+[resource]
+script = ExtResource("3_ev5t8")
+id = &"Angry Spirit"
+art = "res://card/cardArt/testArt.png"
+category = 1
+base_tags = Array[int]([2])
+base = 5
+effect_text = "All Ghost cards on board count is also count as FALL OFF"
+effect = Array[ExtResource("1_hbrv8")]([SubResource("Resource_vm2vk")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

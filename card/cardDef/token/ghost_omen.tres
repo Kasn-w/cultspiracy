@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://dt02hc8r11iod"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_sylo2"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="2_mhjqc"]
+
+[resource]
+script = ExtResource("2_mhjqc")
+id = &"Haunted Hex"
+art = "res://card/cardArt/testArt.png"
+category = 2
+effect_text = "Disappears if not used today"
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

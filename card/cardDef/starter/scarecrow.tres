@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://dwgyluvhv7x1m"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_cvm0k"]
+[ext_resource type="Script" uid="uid://bgxygv3a64kx3" path="res://card/effect/Loner.gd" id="2_fcqbt"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_vof36"]
+
+[sub_resource type="Resource" id="Resource_sop40"]
+script = ExtResource("2_fcqbt")
+amount = 9
+layer = 2
+metadata/_custom_type_script = "uid://bgxygv3a64kx3"
+
+[resource]
+script = ExtResource("3_vof36")
+id = &"Scarecrow"
+art = "res://card/cardArt/testArt.png"
+base_tags = Array[int]([0])
+base = 2
+effect_text = "+9 base point if connected to only one card"
+effect = Array[ExtResource("1_cvm0k")]([SubResource("Resource_sop40")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

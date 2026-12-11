@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://cii5ou5f1x4bo"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_cltvt"]
+[ext_resource type="Script" uid="uid://ckf1t8qt88epk" path="res://card/effect/MultScaling.gd" id="2_kdlrm"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_v7xud"]
+
+[sub_resource type="Resource" id="Resource_lrkyy"]
+script = ExtResource("2_kdlrm")
+amount = 0.5
+targetTag = Array[int]([0, 1, 2, 3, 4])
+layer = 4
+metadata/_custom_type_script = "uid://ckf1t8qt88epk"
+
+[resource]
+script = ExtResource("3_v7xud")
+id = &"Speaker"
+art = "res://card/cardArt/testArt.png"
+base_tags = Array[int]([1])
+base = 2
+effect_text = "Connected FALL OFF cards gain half their base point"
+effect = Array[ExtResource("1_cltvt")]([SubResource("Resource_lrkyy")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

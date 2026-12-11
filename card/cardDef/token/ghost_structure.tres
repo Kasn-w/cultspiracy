@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://cpd7bcgs0rmwh"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_104if"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_mfxwk"]
+
+[resource]
+script = ExtResource("3_mfxwk")
+id = &"Haunted Hut"
+art = "res://card/cardArt/testArt.png"
+effect_text = "Disappears if not used today"
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

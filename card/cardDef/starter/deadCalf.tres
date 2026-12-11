@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://cmsgyc0rnwcw4"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_10pog"]
+[ext_resource type="Script" uid="uid://ofcto7or2uwx" path="res://card/effect/CountAsFallen.gd" id="2_10pog"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_5iam0"]
+
+[sub_resource type="Resource" id="Resource_tdjn0"]
+script = ExtResource("2_10pog")
+toSelf = true
+metadata/_custom_type_script = "uid://ofcto7or2uwx"
+
+[resource]
+script = ExtResource("3_5iam0")
+id = &"Dead Calf"
+art = "res://card/cardArt/testArt.png"
+category = 2
+base_tags = Array[int]([4])
+base = 4
+effect_text = "This card is also count as FALL OFF"
+effect = Array[ExtResource("1_10pog")]([SubResource("Resource_tdjn0")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"
