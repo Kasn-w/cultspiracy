@@ -22,6 +22,12 @@ func _init(_board: Board):
 			base[c] = c.def.base
 		cap[c] = c.def.cap
 	_neighbor()
+	_group()
+	harvest_group()
+	death_group()
+	night_group()
+	ghost_group()
+	animal_group()
 
 func _neighbor():
 	for c in board.card:
@@ -101,12 +107,6 @@ func queue(action:Dictionary):
 	end_actions.append(action)
 
 func finish():
-	_group()
-	harvest_group()
-	death_group()
-	night_group()
-	ghost_group()
-	animal_group()
 	var result = ScoreResult.new()
 	result.mult = 1.0 + mult
 	result.perCard = base

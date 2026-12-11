@@ -27,10 +27,21 @@ var drawPile := {
 		]
 	},
 	"normal" : [
-		
+		"res://card/cardDef/normal/angrySpirit.tres",
+		"res://card/cardDef/normal/bloodMoon.tres",
+		"res://card/cardDef/normal/brokenGlass.tres",
+		"res://card/cardDef/normal/churchBell.tres",
+		"res://card/cardDef/normal/cuckoo.tres",
+		"res://card/cardDef/normal/grangeHall.tres",
+		"res://card/cardDef/normal/lostChild.tres",
+		"res://card/cardDef/normal/southWind.tres",
+		"res://card/cardDef/normal/theWitch.tres"
 	],
 	"rare" : [
-		
+		"res://card/cardDef/rare/comet.tres",
+		"res://card/cardDef/rare/crossroads.tres",
+		"res://card/cardDef/rare/speaker.tres",
+		"res://card/cardDef/rare/townCrier.tres"
 	],
 	"discard" : [],
 	"ending" : [

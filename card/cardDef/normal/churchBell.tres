@@ -16,6 +16,7 @@ script = ExtResource("2_vkupg")
 id = &"Church Bell"
 art = "res://card/cardArt/testArt.png"
 base_tags = Array[int]([3])
+base = 4
 effect_text = "+1 cap to connected card"
 effect = Array[ExtResource("1_uskul")]([SubResource("Resource_f05uj")])
 metadata/_custom_type_script = "uid://qmuj6jy1uuuu"
