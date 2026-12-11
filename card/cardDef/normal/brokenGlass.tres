@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardDef" format=3 uid="uid://cu5aymwt5avk2"]
+
+[ext_resource type="Script" uid="uid://coewuqam4axst" path="res://card/card_effect.gd" id="1_3kyua"]
+[ext_resource type="Script" uid="uid://dmmmcpiubates" path="res://card/effect/CapScaling.gd" id="2_lhnog"]
+[ext_resource type="Script" uid="uid://qmuj6jy1uuuu" path="res://card/card_def.gd" id="3_u2y6a"]
+
+[sub_resource type="Resource" id="Resource_lf5ga"]
+script = ExtResource("2_lhnog")
+all = true
+amount = 1
+targetTag = Array[int]([1])
+layer = 1
+metadata/_custom_type_script = "uid://dmmmcpiubates"
+
+[resource]
+script = ExtResource("3_u2y6a")
+id = &"Broken Glass"
+art = "res://card/cardArt/testArt.png"
+category = 2
+base_tags = Array[int]([1])
+base = 4
+effect_text = "All Death cards on board get +1 cap"
+effect = Array[ExtResource("1_3kyua")]([SubResource("Resource_lf5ga")])
+metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

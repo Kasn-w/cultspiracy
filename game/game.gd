@@ -182,6 +182,8 @@ func end_day():
 			token.is_token = true
 			token.extra_tags.append(effect["card"]["tag"])
 			board.addCard(token)
+		elif effect["type"] == "add_tag":
+			effect["card"].extra_tags.append_array(effect["tag"])
 			
 	if Endprotected > 0:
 		cutscreen.endDay(EndfallCard["new"], Endprotected)
