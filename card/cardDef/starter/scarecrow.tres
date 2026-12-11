@@ -13,7 +13,7 @@ metadata/_custom_type_script = "uid://bgxygv3a64kx3"
 [resource]
 script = ExtResource("3_vof36")
 id = &"Scarecrow"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/scarecrow.png"
 base_tags = Array[int]([0])
 base = 2
 effect_text = "+9 base point if connected to only one card"

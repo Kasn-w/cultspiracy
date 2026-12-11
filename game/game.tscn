@@ -20,14 +20,14 @@ gradient = SubResource("Gradient_3vho3")
 fill_from = Vector2(1, 0)
 fill_to = Vector2(0, 0)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_l8g03"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3vho3"]
 noise_type = 3
 cellular_return_type = 5
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_j8tme"]
 width = 674
 height = 431
-noise = SubResource("FastNoiseLite_l8g03")
+noise = SubResource("FastNoiseLite_3vho3")
 seamless = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qf6n1"]

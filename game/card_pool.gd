@@ -52,6 +52,17 @@ var drawPile := {
 func test():
 	drawPile["starter"] = testPile.duplicate()
 
+func drawRandom(amount:int):
+	var temp = []
+	drawPile["normal"].append_array(drawPile["rare"])
+	var pile = drawPile["normal"]
+	for i in range(amount):
+		if !(pile.size() > 0): break
+		var pick = pile.pick_random()
+		temp.append(pick)
+		pile.erase(pick)
+	return temp
+
 func draw(amount:int, pile:Array) -> Array:
 	var temp = []
 	for i in range(amount):
@@ -85,14 +96,14 @@ func drawDay(day:int):
 					temp.append_array(drawNormal())
 			else:
 				temp.append_array(drawNormal())
-	elif day < 7:
+	else:
 		for i in range(2):
 			temp.append_array(drawNormal())
 		if drawPile["rare"].size() > 0:
 			temp.append_array(draw(1, drawPile["rare"]))
 		else: temp.append_array(drawNormal())
-	elif day == 7:
-		temp.append_array(drawPile["ending"])
+	#elif day == 7:
+		#temp.append_array(drawPile["ending"])
 	return temp
 
 func addToDiscard(cards:Array):

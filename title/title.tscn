@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://yfvhrmic2ded"]
 
 [ext_resource type="Script" uid="uid://bv5ueb5g4n8ey" path="res://title/title.gd" id="1_yx5l7"]
+[ext_resource type="Script" uid="uid://dh7t54xncecf5" path="res://game/flicker.gd" id="2_0tjwc"]
+[ext_resource type="Texture2D" uid="uid://bxtew1fhyt64n" path="res://view/texture/board1.png" id="3_64gp6"]
+[ext_resource type="Script" uid="uid://dnrjivvvcmsii" path="res://game/noise.gd" id="4_4bwyn"]
+[ext_resource type="Texture2D" uid="uid://cq3h12vo3v5la" path="res://title/title.png" id="5_4bwyn"]
+[ext_resource type="Texture2D" uid="uid://du7ljfny1g2v0" path="res://title/title shadow.png" id="5_cvhyk"]
+[ext_resource type="Script" uid="uid://bmsqjtrxw35j1" path="res://game/view.gd" id="5_grl6k"]
+[ext_resource type="Script" uid="uid://bii7ousgqkdlm" path="res://game/string.gd" id="6_cvhyk"]
+[ext_resource type="Script" uid="uid://c02hmn1dewfvs" path="res://title/titleSP.gd" id="6_grl6k"]
+[ext_resource type="Texture2D" uid="uid://bun35wmsosyra" path="res://view/texture/light.png" id="7_64gp6"]
+[ext_resource type="FontFile" uid="uid://bndu6s14p2idn" path="res://view/font/WarriotTech-Regular.ttf" id="8_vxeqy"]
+[ext_resource type="StyleBox" uid="uid://dcmwysekuxxae" path="res://title/startBTbase.tres" id="9_3l5ow"]
 
 [sub_resource type="Gradient" id="Gradient_3vho3"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -9,6 +20,40 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
 gradient = SubResource("Gradient_3vho3")
 fill_from = Vector2(1, 0)
 fill_to = Vector2(0, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_l8g03"]
+noise_type = 3
+cellular_return_type = 5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vxeqy"]
+width = 674
+height = 431
+noise = SubResource("FastNoiseLite_l8g03")
+seamless = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqme7"]
+bg_color = Color(0.18542898, 0.17871672, 0.104958214, 1)
+shadow_color = Color(0, 0, 0, 0.5411765)
+shadow_size = 2
+shadow_offset = Vector2(4.325, 8.47)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3l5ow"]
+bg_color = Color(0.08551509, 0.16077584, 0.1323516, 1)
+shadow_color = Color(0, 0, 0, 0.5411765)
+shadow_size = 2
+shadow_offset = Vector2(4.325, 8.47)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y1ss2"]
+bg_color = Color(0.08627451, 0.16078432, 0.13333334, 1)
+shadow_color = Color(0, 0, 0, 0.5411765)
+shadow_size = 2
+shadow_offset = Vector2(4.325, 8.47)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5bniv"]
+bg_color = Color(0.10331059, 0.18658626, 0.15589526, 1)
+shadow_color = Color(0, 0, 0, 0.5411765)
+shadow_size = 2
+shadow_offset = Vector2(4.325, 8.47)
 
 [node name="Title" type="Control" unique_id=1472463181]
 layout_mode = 3
@@ -26,3 +71,106 @@ layer = 5
 position = Vector2(574, 323)
 scale = Vector2(18.9375, 11.09375)
 texture = SubResource("GradientTexture2D_crako")
+
+[node name="Flicker" type="Timer" parent="." unique_id=1891932236]
+wait_time = 5.0
+one_shot = true
+autostart = true
+script = ExtResource("2_0tjwc")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=1220576592]
+modulate = Color(0.92156863, 0.84313726, 0.77254903, 1)
+z_index = -5
+position = Vector2(580, 318)
+scale = Vector2(1.75898, 1.75898)
+texture = ExtResource("3_64gp6")
+region_rect = Rect2(-593, -367, 1775, 1173)
+
+[node name="noise" type="Sprite2D" parent="." unique_id=746683454]
+modulate = Color(1, 1, 1, 0.12941177)
+z_index = -5
+texture_repeat = 2
+position = Vector2(580, 318)
+scale = Vector2(1.75898, 1.75898)
+texture = SubResource("NoiseTexture2D_vxeqy")
+region_enabled = true
+region_rect = Rect2(7, 15, 669, 415)
+script = ExtResource("4_4bwyn")
+
+[node name="titleshadow" type="Sprite2D" parent="." unique_id=1839378030]
+modulate = Color(1, 1, 1, 0.45882353)
+position = Vector2(366.00003, 116.000015)
+rotation = -0.03842277
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("5_cvhyk")
+
+[node name="title" type="Sprite2D" parent="." unique_id=971923027]
+position = Vector2(366.00003, 116.000015)
+rotation = -0.03842277
+texture = ExtResource("5_4bwyn")
+script = ExtResource("6_grl6k")
+
+[node name="Start" type="Button" parent="." unique_id=428206628]
+layout_mode = 0
+offset_left = 774.0
+offset_top = 259.0
+offset_right = 1046.0
+offset_bottom = 381.0
+scale = Vector2(0.8546615, 0.8546615)
+theme_override_fonts/font = ExtResource("8_vxeqy")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = ExtResource("9_3l5ow")
+theme_override_styles/pressed = ExtResource("9_3l5ow")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqme7")
+text = "Start"
+
+[node name="guide" type="Button" parent="." unique_id=1666832890]
+layout_mode = 0
+offset_left = 774.0
+offset_top = 405.0
+offset_right = 1046.0
+offset_bottom = 527.0
+scale = Vector2(0.5149318, 0.5149318)
+theme_override_fonts/font = ExtResource("8_vxeqy")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_3l5ow")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y1ss2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5bniv")
+text = "Guide"
+
+[node name="view" type="Control" parent="." unique_id=1321672215]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_grl6k")
+
+[node name="string" type="Control" parent="." unique_id=621649852]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_cvhyk")
+
+[node name="storeView" type="Control" parent="." unique_id=2076060728]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_grl6k")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1978579173]
+position = Vector2(699.00006, -512.00006)
+scale = Vector2(3.0338652, 2.8468184)
+color = Color(0.99999946, 0.98750275, 0.37014973, 1)
+energy = 1.4
+shadow_enabled = true
+shadow_color = Color(0.45882353, 0.3254902, 0.007843138, 0.23137255)
+shadow_filter_smooth = 5.0
+texture = ExtResource("7_64gp6")
+texture_scale = 4.76
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=257615030]
+color = Color(0.52906704, 0.52906656, 0.5290667, 1)
+
+[connection signal="timeout" from="Flicker" to="Flicker" method="_on_timeout"]
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="guide" to="." method="_on_guide_pressed"]

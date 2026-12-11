@@ -15,7 +15,7 @@ metadata/_custom_type_script = "uid://q2javefvvhb8"
 [resource]
 script = ExtResource("3_1rwjr")
 id = &"Barn"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/barn.png"
 base_tags = Array[int]([0])
 base = 3
 effect_text = "+2 base point per Omen connected"

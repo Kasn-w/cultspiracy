@@ -15,7 +15,7 @@ metadata/_custom_type_script = "uid://q2javefvvhb8"
 [resource]
 script = ExtResource("3_hm8l8")
 id = &"Old Well"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/oldWell.png"
 base_tags = Array[int]([1])
 base = 3
 effect_text = "+1 base point per Ghost connected"

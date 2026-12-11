@@ -5,8 +5,8 @@ const STRING_VIEW = preload("uid://b4ldw3x1dgmn")
 var pool : cardPool
 var trust := 100
 var day := 0
-var toDquota : = {1:30, 2:60, 3:100, 4:170, 5:250, 6:340, 7:1000}
-var toDstring : = {1:3, 2:5, 3:7, 4:9, 5:10, 6:11, 7:12}
+var toDquota : = {1:25, 2:60, 3:130, 4:340, 5:550, 6:790, 7:1500}
+var toDstring : = {1:3, 2:5, 3:7, 4:9, 5:11, 6:13, 7:15}
 @onready var cardV: Control = $view
 @onready var cutscreen: Control = $cutscreen
 @onready var store_view: Control = $storeView
@@ -60,12 +60,7 @@ func _process(delta: float) -> void:
 		fake_string.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		_add_test()
-		for c in card_own:
-			board.addCard(c)
-		_test_onBoard()
-	elif event.is_action_pressed("ui_down"):
+	if event.is_action_pressed("ui_down"):
 		end_day()
 	elif event.is_action_pressed("ui_up"):
 		var result = board.score()
@@ -108,7 +103,15 @@ func _on_string_destroy(line: Line2D) -> void:
 
 func start_day():
 	inCutscreen = true
+	cardV.visible = false
+	store_view.visible = false
 	day += 1
+	if day == 8:
+		var tween = create_tween()
+		tween.tween_property(transition_bg, "modulate", Color(0.0, 0.0, 0.0, 1.0), 0.8)
+		await tween.finished
+		get_tree().change_scene_to_file("res://transition/win.tscn")
+		return
 	hud.newDay(toDquota[day], toDstring[day], trust)
 	var drawCards = pool.drawDay(day)
 	var drawInst : Array[CardInst] = []
@@ -120,6 +123,8 @@ func start_day():
 
 func _on_cutscreen_selected(_selected: Array[CardInst], sel:bool) -> void:
 	inCutscreen = false
+	cardV.visible = true
+	store_view.visible = false
 	if sel:
 		cutscreen.offAfterSelect()
 		card_own.append_array(_selected)
@@ -154,6 +159,8 @@ func end_day():
 	inCutscreen = true
 	await cutscreen.onBlackScreen()
 	hud.clearCard()
+	cardV.visible = false
+	store_view.visible = false
 	if board.card.is_empty():
 		trust -= toDquota[day]
 		if (trust < 0):
@@ -180,7 +187,8 @@ func end_day():
 			else:
 				token = CardInst.new("res://card/cardDef/token/ghost_omen.tres")
 			token.is_token = true
-			token.extra_tags.append(effect["card"]["tag"])
+			if effect["card"]["tag"] != null:
+				token.extra_tags.append(effect["card"]["tag"])
 			board.addCard(token)
 		elif effect["type"] == "add_tag":
 			effect["card"].extra_tags.append_array(effect["tag"])

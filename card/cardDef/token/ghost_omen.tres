@@ -8,5 +8,6 @@ script = ExtResource("2_mhjqc")
 id = &"Haunted Hex"
 art = "res://card/cardArt/testArt.png"
 category = 2
+base_tags = Array[int]([2])
 effect_text = "Disappears if not used today"
 metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

@@ -38,6 +38,10 @@ func calCard(perCard):
 			addCard(c)
 		getCardView(c).setScore(perCard[c])
 	
+func addCardPosition(card : CardInst, _position : Vector2):
+	addCard(card)
+	var c :cardView = getCardView(card)
+	c.global_position = _position
 
 func addCard(card : CardInst):
 	var card_v = CARD_VIEW.instantiate()

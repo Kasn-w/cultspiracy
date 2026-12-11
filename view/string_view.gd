@@ -28,6 +28,8 @@ func update_label() -> void:
 	var mid := (get_point_position(0) + get_point_position(get_point_count() - 1)) / 2.0
 	score.position = mid - (score.size / 2.0)
 
+func label_off():
+	score.visible = false
 
 func _on_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:

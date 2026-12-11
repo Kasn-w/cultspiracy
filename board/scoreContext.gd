@@ -23,11 +23,6 @@ func _init(_board: Board):
 		cap[c] = c.def.cap
 	_neighbor()
 	_group()
-	harvest_group()
-	death_group()
-	night_group()
-	ghost_group()
-	animal_group()
 
 func _neighbor():
 	for c in board.card:
@@ -107,6 +102,21 @@ func queue(action:Dictionary):
 	end_actions.append(action)
 
 func finish():
+	harvest_group()
+	death_group()
+	night_group()
+	ghost_group()
+	animal_group()
+	#jank
+	var cometCheck := board.card.filter(func(c): return c.def.id == &"Comet")
+	if cometCheck.size() > 0:
+		var amount := 0.0
+		var cometCard : CardInst = cometCheck[0]
+		for i in neighbor[cometCard]:
+			amount += base[i]
+		addBase(cometCard, int(floor(amount / 2.0)))
+	##endJank
+	
 	var result = ScoreResult.new()
 	result.mult = 1.0 + mult
 	result.perCard = base
@@ -137,6 +147,16 @@ func harvest_group():
 				base[c] += bonus
 
 func death_group():
+	var speakerCheck := board.card.filter(func(c): return c.def.id == &"Speaker")
+	var select : Array[CardInst] = []
+	if speakerCheck.size() > 0:
+		var speakerCard : CardInst = speakerCheck[0]
+		for i in neighbor[speakerCard]:
+			if !(select.has(i)) and (i.fallen or counts_fallen.has(i)):
+				select.append(i)
+		for c in select:
+			base[c] += int(floor(c.def.base * 0.5))
+	
 	for g in group[Tag.DEATH]:
 		var bonus: Array[CardInst] = []
 		for c in g:
@@ -145,7 +165,9 @@ func death_group():
 					bonus.append(n)
 		for c in g:
 			if !c.fallen:
-				base[c] += (bonus.size() * 5)
+				base[c] += (bonus.size() * 4)
+			elif select.has(c):
+				base[c] += (bonus.size() * 2)
 
 func night_group():
 	var bonus = []
@@ -166,7 +188,8 @@ func ghost_group():
 					tag.append(t)
 		if neighbor[c].size() > 0:
 			var categoryS = Cat.values().pick_random()
-			var tagS = tag.duplicate().pick_random() if tag.size() > 0 else null
+			var tagfilter = tag.duplicate().filter(func(t): return !(t == 2))
+			var tagS = tagfilter.pick_random() if tagfilter.size() > 0 else null
 			queue({ "type": "spawn_token", "card": {"cat": categoryS, "tag": tagS}})
 		tag.clear()
 

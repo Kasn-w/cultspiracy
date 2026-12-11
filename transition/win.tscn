@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://e7ppywh2keqn"]
+
+[ext_resource type="Script" uid="uid://dt5r62r0yvj10" path="res://transition/transition.gd" id="1_lpbfv"]
+[ext_resource type="Script" uid="uid://nk4sv05c4e7a" path="res://transition/transitionText.gd" id="2_0ar4o"]
+[ext_resource type="FontFile" uid="uid://cri6docnv8yii" path="res://view/font/VCR_OSD_MONO_1.001.ttf" id="3_d6ax6"]
+
+[sub_resource type="Resource" id="Resource_lpbfv"]
+script = ExtResource("2_0ar4o")
+text = "You have done it"
+size = 80
+metadata/_custom_type_script = "uid://nk4sv05c4e7a"
+
+[sub_resource type="Resource" id="Resource_0ar4o"]
+script = ExtResource("2_0ar4o")
+text = "You have survived a week"
+metadata/_custom_type_script = "uid://nk4sv05c4e7a"
+
+[sub_resource type="Resource" id="Resource_fc8ds"]
+script = ExtResource("2_0ar4o")
+text = "You have passed the test"
+metadata/_custom_type_script = "uid://nk4sv05c4e7a"
+
+[sub_resource type="Resource" id="Resource_d6ax6"]
+script = ExtResource("2_0ar4o")
+text = "I knew I was not mistaken in taking you in."
+metadata/_custom_type_script = "uid://nk4sv05c4e7a"
+
+[sub_resource type="Resource" id="Resource_u6iwj"]
+script = ExtResource("2_0ar4o")
+text = "You will become our greatest..."
+metadata/_custom_type_script = "uid://nk4sv05c4e7a"
+
+[sub_resource type="Resource" id="Resource_ys7vd"]
+script = ExtResource("2_0ar4o")
+text = "Cultspiracy Theory\\nMaker"
+size = 80
+metadata/_custom_type_script = "uid://nk4sv05c4e7a"
+
+[sub_resource type="Gradient" id="Gradient_y36n6"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jif2b"]
+gradient = SubResource("Gradient_y36n6")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_37b2q"]
+font = ExtResource("3_d6ax6")
+font_size = 70
+
+[node name="Intro" type="Control" unique_id=1470004195]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lpbfv")
+text = Array[ExtResource("2_0ar4o")]([SubResource("Resource_lpbfv"), SubResource("Resource_0ar4o"), SubResource("Resource_fc8ds"), SubResource("Resource_d6ax6"), SubResource("Resource_u6iwj"), SubResource("Resource_ys7vd")])
+goto = "res://title/title.tscn"
+
+[node name="interval" type="Timer" parent="." unique_id=1678517451]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=796443185]
+
+[node name="BG" type="Sprite2D" parent="CanvasLayer" unique_id=2100927220]
+position = Vector2(574, 323)
+scale = Vector2(18.9375, 11.09375)
+texture = SubResource("GradientTexture2D_jif2b")
+
+[node name="word" type="Label" parent="CanvasLayer" unique_id=1726969974]
+z_index = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -455.53238
+offset_top = -200.25
+offset_right = 455.53238
+offset_bottom = 200.25
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "As one of US"
+label_settings = SubResource("LabelSettings_37b2q")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[connection signal="timeout" from="interval" to="." method="_on_interval_timeout"]
