@@ -13,7 +13,7 @@ metadata/_custom_type_script = "uid://b7wlyrl4ty5qa"
 [resource]
 script = ExtResource("3_1b03q")
 id = &"Crossroads"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/crossroads.png"
 base = 1
 effect_text = "+0.2 mult per different subtags among connected cards"
 effect = Array[ExtResource("1_ftjof")]([SubResource("Resource_lrkyy")])

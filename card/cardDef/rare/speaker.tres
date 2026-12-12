@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("3_v7xud")
 id = &"Speaker"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/speaker.png"
 base_tags = Array[int]([1])
 base = 2
 effect_text = "Connected FALL OFF cards gain half their base point"

@@ -12,7 +12,7 @@ metadata/_custom_type_script = "uid://djbxif0uhm45v"
 [resource]
 script = ExtResource("2_mhvsx")
 id = &"Grange Hall"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/grangeHall.png"
 base_tags = Array[int]([0])
 base = 3
 effect_text = "At the start of the next day, permanently gain all subtags among connected cards"

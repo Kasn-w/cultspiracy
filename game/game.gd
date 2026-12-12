@@ -82,6 +82,8 @@ func _on_view_string(view: cardView) -> void:
 			return
 	
 	if board.validation(view.card, true):
+		if string_view.size() > 2:
+			string_view.clear()
 		string_view.append(view.card)
 		startPoint = cardV.getCardView(string_view[0])
 	
@@ -93,6 +95,8 @@ func _on_view_string(view: cardView) -> void:
 			string_view.clear()
 		else:
 			string_view.pop_back()
+	elif string_view.size() > 2:
+		string_view.clear()
 
 func _on_string_destroy(line: Line2D) -> void:
 	var pair : Array[CardInst] = [line.point[0].card, line.point[1].card]
@@ -105,6 +109,7 @@ func start_day():
 	inCutscreen = true
 	cardV.visible = false
 	store_view.visible = false
+	stringV.visible = cardV.visible
 	day += 1
 	if day == 8:
 		var tween = create_tween()
@@ -125,6 +130,7 @@ func _on_cutscreen_selected(_selected: Array[CardInst], sel:bool) -> void:
 	inCutscreen = false
 	cardV.visible = true
 	store_view.visible = false
+	stringV.visible = cardV.visible
 	if sel:
 		cutscreen.offAfterSelect()
 		card_own.append_array(_selected)
@@ -161,6 +167,7 @@ func end_day():
 	hud.clearCard()
 	cardV.visible = false
 	store_view.visible = false
+	stringV.visible = cardV.visible
 	if board.card.is_empty():
 		trust -= toDquota[day]
 		if (trust < 0):

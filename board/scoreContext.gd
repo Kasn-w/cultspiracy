@@ -115,6 +115,16 @@ func finish():
 		for i in neighbor[cometCard]:
 			amount += base[i]
 		addBase(cometCard, int(floor(amount / 2.0)))
+	
+	var speakerCheck := board.card.filter(func(c): return c.def.id == &"Speaker")
+	var select : Array[CardInst] = []
+	if speakerCheck.size() > 0:
+		var speakerCard : CardInst = speakerCheck[0]
+		for i in neighbor[speakerCard]:
+			if !(select.has(i)) and (i.fallen or counts_fallen.has(i)):
+				select.append(i)
+		for c in select:
+			base[c] += int(floor(c.def.base * 0.5))
 	##endJank
 	
 	var result = ScoreResult.new()
@@ -140,11 +150,22 @@ func over_cap():
 	return bad
 
 func harvest_group():
+	var speakerCheck := board.card.filter(func(c): return c.def.id == &"Speaker")
+	var select : Array[CardInst] = []
+	if speakerCheck.size() > 0:
+		var speakerCard : CardInst = speakerCheck[0]
+		for i in neighbor[speakerCard]:
+			if !(select.has(i)) and (i.fallen or counts_fallen.has(i)):
+				select.append(i)
+	
 	for g in group[Tag.HARVEST]:
-		var bonus = g.size() * 2
+		var bonus : int = g.size() * 2
 		for c in g:
 			if !c.fallen:
 				base[c] += bonus
+			elif select.has(c):
+				base[c] += (bonus / 2)
+
 
 func death_group():
 	var speakerCheck := board.card.filter(func(c): return c.def.id == &"Speaker")
@@ -154,8 +175,6 @@ func death_group():
 		for i in neighbor[speakerCard]:
 			if !(select.has(i)) and (i.fallen or counts_fallen.has(i)):
 				select.append(i)
-		for c in select:
-			base[c] += int(floor(c.def.base * 0.5))
 	
 	for g in group[Tag.DEATH]:
 		var bonus: Array[CardInst] = []

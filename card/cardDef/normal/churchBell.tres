@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://dmmmcpiubates"
 [resource]
 script = ExtResource("2_vkupg")
 id = &"Church Bell"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/churchBell.png"
 base_tags = Array[int]([3])
 base = 4
 effect_text = "+1 cap to connected card"

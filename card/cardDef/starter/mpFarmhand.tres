@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("3_sl5d1")
 id = &"MP Farmhand"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/farmhand.png"
 category = 1
 base_tags = Array[int]([2])
 base = 1
