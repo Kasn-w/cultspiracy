@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("3_mfxwk")
 id = &"Haunted Hut"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/ghost_stucture.png"
 base_tags = Array[int]([2])
 effect_text = "Disappears if not used today"
 metadata/_custom_type_script = "uid://qmuj6jy1uuuu"

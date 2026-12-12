@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("3_2i8hy")
 id = &"Comet"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/comet.png"
 category = 2
 base_tags = Array[int]([3])
 effect_text = "Gain base point equal to half of combine amount of base point from connected card"

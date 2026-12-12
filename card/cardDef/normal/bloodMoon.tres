@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("3_fjsx7")
 id = &"Blood Moon"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/bloodMoon.png"
 category = 2
 base_tags = Array[int]([3])
 base = 20

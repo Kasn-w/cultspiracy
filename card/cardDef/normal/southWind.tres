@@ -12,7 +12,7 @@ metadata/_custom_type_script = "uid://di6xb0wvrbgrm"
 [resource]
 script = ExtResource("2_3wosc")
 id = &"South Wind"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/southWind.png"
 category = 2
 base_tags = Array[int]([0])
 base = 2

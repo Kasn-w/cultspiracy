@@ -111,12 +111,6 @@ func start_day():
 	store_view.visible = false
 	stringV.visible = cardV.visible
 	day += 1
-	if day == 8:
-		var tween = create_tween()
-		tween.tween_property(transition_bg, "modulate", Color(0.0, 0.0, 0.0, 1.0), 0.8)
-		await tween.finished
-		get_tree().change_scene_to_file("res://transition/win.tscn")
-		return
 	hud.newDay(toDquota[day], toDstring[day], trust)
 	var drawCards = pool.drawDay(day)
 	var drawInst : Array[CardInst] = []
@@ -159,6 +153,13 @@ func _endFinish():
 	if (trust < 0):
 		fail()
 	else:
+		if day == 7:
+			var tween = create_tween()
+			tween.tween_property(transition_bg, "modulate", Color("#ffffff"), 0.8)
+			await tween.finished
+			await get_tree().create_timer(0.3).timeout
+			get_tree().change_scene_to_file("res://transition/win.tscn")
+			return
 		start_day()
 
 func end_day():

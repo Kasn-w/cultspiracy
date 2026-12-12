@@ -15,7 +15,7 @@ metadata/_custom_type_script = "uid://dmmmcpiubates"
 [resource]
 script = ExtResource("3_u2y6a")
 id = &"Broken Glass"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/brokenGlass.png"
 category = 2
 base_tags = Array[int]([1])
 base = 4

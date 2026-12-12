@@ -13,7 +13,7 @@ metadata/_custom_type_script = "uid://b6qvyg02ukoh8"
 [resource]
 script = ExtResource("3_blwpn")
 id = &"Town Crier"
-art = "res://card/cardArt/testArt.png"
+art = "res://card/cardArt/art/townCrier.png"
 category = 1
 base_tags = Array[int]([3])
 base = 2
