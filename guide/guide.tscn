@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://0bwtajm2pgup"]
+
+[ext_resource type="Script" uid="uid://dj7nik7xol8ey" path="res://guide/guide.gd" id="1_xjtdh"]
+[ext_resource type="Texture2D" uid="uid://dvnfh8u5bgsqb" path="res://guide/page/guide1.png" id="2_wwv1e"]
+[ext_resource type="Texture2D" uid="uid://bgmaw53bov2op" path="res://guide/page/guide2.png" id="3_5mcnv"]
+[ext_resource type="Texture2D" uid="uid://ccewy3v87polg" path="res://guide/bt/nextBT.png" id="3_qhi0x"]
+[ext_resource type="Texture2D" uid="uid://dt2opamot5qrp" path="res://guide/page/guide3.png" id="4_v8adb"]
+[ext_resource type="Texture2D" uid="uid://pvp8f1htchkc" path="res://guide/bt/prevBT.png" id="4_wwv1e"]
+[ext_resource type="Texture2D" uid="uid://c7sktttrmlugu" path="res://guide/page/guide4.png" id="5_fu8el"]
+[ext_resource type="Texture2D" uid="uid://0bt3i76v63d0" path="res://guide/page/guide5.png" id="6_a183e"]
+[ext_resource type="Texture2D" uid="uid://b8dbkyaquqexh" path="res://guide/page/guide6.png" id="7_b36w2"]
+[ext_resource type="Texture2D" uid="uid://v1bm05cr0dy1" path="res://guide/page/guide7.png" id="8_05r3q"]
+[ext_resource type="Texture2D" uid="uid://cqnjdy8tto6l1" path="res://guide/bt/offBT.png" id="9_v8adb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2mpc2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wwv1e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5mcnv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_v8adb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fu8el")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_a183e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_b36w2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_05r3q")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cnac0"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cih27"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wl6vw"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhi0x"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_li3ty"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mcnv"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Guide" type="Control" unique_id=661714873]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xjtdh")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=391403587]
+layer = 4
+
+[node name="thing" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1938708801]
+position = Vector2(434, 341)
+sprite_frames = SubResource("SpriteFrames_2mpc2")
+speed_scale = 0.0
+
+[node name="off" type="Button" parent="CanvasLayer" unique_id=1935568025]
+offset_left = 740.0
+offset_top = 70.0
+offset_right = 780.0
+offset_bottom = 110.0
+theme_override_colors/icon_hover_color = Color(1.211, 1.211, 1.211, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnac0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cih27")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wl6vw")
+icon = ExtResource("9_v8adb")
+icon_alignment = 1
+
+[node name="nextBT" type="Button" parent="CanvasLayer" unique_id=2145636215]
+offset_left = 706.0
+offset_top = 550.0
+offset_right = 780.0
+offset_bottom = 600.0
+theme_override_colors/icon_hover_color = Color(1.211, 1.211, 1.211, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnac0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cih27")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wl6vw")
+icon = ExtResource("3_qhi0x")
+icon_alignment = 1
+
+[node name="prevBT" type="Button" parent="CanvasLayer" unique_id=1508265163]
+visible = false
+offset_left = 95.0
+offset_top = 550.0
+offset_right = 161.0
+offset_bottom = 592.0
+theme_override_colors/icon_hover_color = Color(1.2108967, 1.2108967, 1.2108967, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_qhi0x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_li3ty")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5mcnv")
+icon = ExtResource("4_wwv1e")
+icon_alignment = 1
+
+[connection signal="frame_changed" from="CanvasLayer/thing" to="." method="_on_thing_frame_changed"]
+[connection signal="pressed" from="CanvasLayer/off" to="." method="_on_off_pressed"]
+[connection signal="pressed" from="CanvasLayer/nextBT" to="." method="_on_next_bt_pressed"]
+[connection signal="pressed" from="CanvasLayer/prevBT" to="." method="_on_prev_bt_pressed"]

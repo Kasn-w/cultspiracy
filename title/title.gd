@@ -1,5 +1,7 @@
 extends Control
 @onready var transition_bg: Sprite2D = $CanvasLayer/transitionBG
+@onready var guide: Control = $Guide
+
 var board: Board
 var pool: cardPool
 var positionArr := [Vector2(318,254),
@@ -12,6 +14,7 @@ var positionArr := [Vector2(318,254),
 @onready var string: Control = $string
 
 func _ready() -> void:
+	guide.off()
 	board = Board.new()
 	board.budget = 20
 	pool = cardPool.new()
@@ -41,6 +44,7 @@ func randomString():
 
 
 func _on_start_pressed() -> void:
+	Sound.play("button")
 	var tween = create_tween()
 	tween.tween_property(transition_bg, "modulate", Color(0.0, 0.0, 0.0, 1.0), 0.8)
 	await tween.finished
@@ -48,4 +52,5 @@ func _on_start_pressed() -> void:
 
 
 func _on_guide_pressed() -> void:
-	pass # Replace with function body.
+	Sound.rplay("button")
+	guide.toggle()

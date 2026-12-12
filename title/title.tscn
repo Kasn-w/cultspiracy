@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bun35wmsosyra" path="res://view/texture/light.png" id="7_64gp6"]
 [ext_resource type="FontFile" uid="uid://bndu6s14p2idn" path="res://view/font/WarriotTech-Regular.ttf" id="8_vxeqy"]
 [ext_resource type="StyleBox" uid="uid://dcmwysekuxxae" path="res://title/startBTbase.tres" id="9_3l5ow"]
+[ext_resource type="PackedScene" uid="uid://0bwtajm2pgup" path="res://guide/guide.tscn" id="13_bqme7"]
 
 [sub_resource type="Gradient" id="Gradient_3vho3"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -110,34 +111,6 @@ rotation = -0.03842277
 texture = ExtResource("5_4bwyn")
 script = ExtResource("6_grl6k")
 
-[node name="Start" type="Button" parent="." unique_id=428206628]
-layout_mode = 0
-offset_left = 774.0
-offset_top = 259.0
-offset_right = 1046.0
-offset_bottom = 381.0
-scale = Vector2(0.8546615, 0.8546615)
-theme_override_fonts/font = ExtResource("8_vxeqy")
-theme_override_font_sizes/font_size = 70
-theme_override_styles/normal = ExtResource("9_3l5ow")
-theme_override_styles/pressed = ExtResource("9_3l5ow")
-theme_override_styles/hover = SubResource("StyleBoxFlat_bqme7")
-text = "Start"
-
-[node name="guide" type="Button" parent="." unique_id=1666832890]
-layout_mode = 0
-offset_left = 774.0
-offset_top = 405.0
-offset_right = 1046.0
-offset_bottom = 527.0
-scale = Vector2(0.5149318, 0.5149318)
-theme_override_fonts/font = ExtResource("8_vxeqy")
-theme_override_font_sizes/font_size = 70
-theme_override_styles/normal = SubResource("StyleBoxFlat_3l5ow")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_y1ss2")
-theme_override_styles/hover = SubResource("StyleBoxFlat_5bniv")
-text = "Guide"
-
 [node name="view" type="Control" parent="." unique_id=1321672215]
 anchors_preset = 0
 offset_right = 40.0
@@ -170,6 +143,37 @@ texture_scale = 4.76
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=257615030]
 color = Color(0.52906704, 0.52906656, 0.5290667, 1)
+
+[node name="Guide" parent="." unique_id=661714873 instance=ExtResource("13_bqme7")]
+layout_mode = 1
+
+[node name="Start" type="Button" parent="." unique_id=428206628]
+layout_mode = 0
+offset_left = 774.0
+offset_top = 259.0
+offset_right = 1046.0
+offset_bottom = 381.0
+scale = Vector2(0.8546615, 0.8546615)
+theme_override_fonts/font = ExtResource("8_vxeqy")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = ExtResource("9_3l5ow")
+theme_override_styles/pressed = ExtResource("9_3l5ow")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqme7")
+text = "Start"
+
+[node name="guide" type="Button" parent="." unique_id=1666832890]
+layout_mode = 0
+offset_left = 774.0
+offset_top = 405.0
+offset_right = 1046.0
+offset_bottom = 527.0
+scale = Vector2(0.5149318, 0.5149318)
+theme_override_fonts/font = ExtResource("8_vxeqy")
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxFlat_3l5ow")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_y1ss2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5bniv")
+text = "Guide"
 
 [connection signal="timeout" from="Flicker" to="Flicker" method="_on_timeout"]
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]

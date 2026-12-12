@@ -34,6 +34,7 @@ func newDay(_day:int, _cards:Array[CardInst] = []):
 	picktxt.modulate = Color(0.0, 0.0, 0.0, 0.0)
 	transition_bg.modulate = Color(0.0, 0.0, 0.0, 0.0)
 	await on(black_bg, 0.1).finished
+	Sound.play("bell", randf_range(0.8,1.1))
 	await get_tree().create_timer(0.2).timeout
 	await on(day, 0.4).finished
 	timer.start(1)
@@ -97,6 +98,7 @@ func selectCard(card:CardInst, check:int = 2):
 		#select.clear()
 
 func _selectCard(view: cardView):
+	Sound.play("pickup", randf_range(0.5,0.6))
 	if sel:
 		selectCard(view.card)
 		selectedBoard.removeCard(view.card)

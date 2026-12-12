@@ -29,6 +29,8 @@ var Endresult : ScoreResult
 var EndfallCard : Dictionary
 var Endprotected := 0
 
+@onready var guide: Control = $Guide
+
 func _add_test():
 	card_own.append(CardInst.new("res://card/cardDef/test.tres"))
 	card_own.append(CardInst.new("res://card/cardDef/test2.tres"))
@@ -39,6 +41,7 @@ func _test_onBoard():
 	cardV.updataBoard(board)
 
 func _ready() -> void:
+	guide.off()
 	pool = cardPool.new()
 	#pool.test()
 	board = Board.new()
@@ -60,8 +63,8 @@ func _process(delta: float) -> void:
 		fake_string.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_down"):
-		end_day()
+	if event.is_action_pressed("ui_cancel"):
+		guide.off()
 	elif event.is_action_pressed("ui_up"):
 		var result = board.score()
 		print("total", result.total)
@@ -71,14 +74,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		print("perCard", result.perCard)
 		print("bad", result.bad)
 		print("endOfDay", result.endOfDay)
-	elif event.is_action_pressed("ui_right"):
+	elif event.is_action_pressed("storage"):
 		toggle_store()
+	elif event.is_action_pressed("endday"):
+		end_day()
 		
 
 func _on_view_string(view: cardView) -> void:
 	if string_view.size() > 0:
 		if view.card == string_view[0]:
 			string_view.clear()
+			Sound.rplay("buttonlow")
 			return
 	
 	if board.validation(view.card, true):
@@ -86,6 +92,9 @@ func _on_view_string(view: cardView) -> void:
 			string_view.clear()
 		string_view.append(view.card)
 		startPoint = cardV.getCardView(string_view[0])
+		Sound.rplay("pin")
+	else:
+		Sound.play("error", randf_range(0.95,1.0))
 	
 	if string_view.size() == 2:
 		var success = board.addString(string_view.duplicate())
@@ -99,6 +108,7 @@ func _on_view_string(view: cardView) -> void:
 		string_view.clear()
 
 func _on_string_destroy(line: Line2D) -> void:
+	Sound.rplay("buttonlow")
 	var pair : Array[CardInst] = [line.point[0].card, line.point[1].card]
 	board.removeString(pair)
 	line.queue_free()
@@ -164,6 +174,7 @@ func _endFinish():
 
 func end_day():
 	inCutscreen = true
+	Sound.play("speakerclack")
 	await cutscreen.onBlackScreen()
 	hud.clearCard()
 	cardV.visible = false
@@ -242,6 +253,7 @@ func _on_card_store_area_entered(area: Area2D) -> void:
 		if view is cardView:
 			cutscreen._on_sview_string(view)
 		return
+	Sound.play("pickup", randf_range(0.5,0.6))
 	if !cardV.visible:
 		var view = area.get_parent()
 		if view is cardView:
@@ -263,6 +275,7 @@ func _on_card_store_area_entered(area: Area2D) -> void:
 	hud.upDate(board)
 
 func toggle_store():
+	Sound.rplay("storage")
 	if store_view.visible:
 		bg.modulate = Color("#ebd7c5")
 		cardV.visible = true
@@ -274,6 +287,7 @@ func toggle_store():
 	stringV.visible = cardV.visible
 
 func _on_store_view_string(view: cardView) -> void:
+	Sound.play("pickup", randf_range(0.5,0.6))
 	storeBoard.removeCard(view.card)
 	store_view.updataBoard(storeBoard, false)
 	
@@ -289,23 +303,29 @@ func _on_hud_storage() -> void:
 
 func _on_hud_end_day() -> void:
 	if !inCutscreen:
+		Sound.play("button")
 		end_day()
 
 
 func _on_hud_guide() -> void:
-	pass # Replace with function body.
+	Sound.rplay("button")
+	guide.toggle()
 
 func _disCardInfo(card: CardDef):
 	hud.disCard(card)
 
 func _on_view_card_click(view: cardView) -> void:
+	Sound.play("pickup", randf_range(0.6,1.6))
 	_disCardInfo(view.card.def)
 
 func _on_store_view_card_click(view: cardView) -> void:
+	Sound.play("pickup", randf_range(0.6,1.6))
 	_disCardInfo(view.card.def)
 
 func _on_sview_card_click(view: cardView) -> void:
+	Sound.play("pickup", randf_range(0.6,1.6))
 	_disCardInfo(view.card.def)
 
 func _on_fall_view_card_click(view: cardView) -> void:
+	Sound.play("pickup", randf_range(0.6,1.6))
 	_disCardInfo(view.card.def)

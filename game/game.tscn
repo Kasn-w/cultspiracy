@@ -11,6 +11,7 @@
 [ext_resource type="FontFile" uid="uid://cri6docnv8yii" path="res://view/font/VCR_OSD_MONO_1.001.ttf" id="6_u5opy"]
 [ext_resource type="Texture2D" uid="uid://co218r3b3pkol" path="res://view/ui/doneBT.png" id="9_3vho3"]
 [ext_resource type="Texture2D" uid="uid://bun35wmsosyra" path="res://view/texture/light.png" id="9_l8g03"]
+[ext_resource type="PackedScene" uid="uid://0bwtajm2pgup" path="res://guide/guide.tscn" id="12_qf6n1"]
 
 [sub_resource type="Gradient" id="Gradient_3vho3"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
@@ -220,6 +221,8 @@ texture_scale = 4.76
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1250933814]
 color = Color(0.52906704, 0.52906656, 0.5290667, 1)
+
+[node name="Guide" parent="." unique_id=661714873 instance=ExtResource("12_qf6n1")]
 
 [connection signal="timeout" from="Flicker" to="Flicker" method="_on_timeout"]
 [connection signal="cardClick" from="view" to="." method="_on_view_card_click"]

@@ -5,6 +5,7 @@ extends Timer
 @onready var store_view: Control = $"../storeView"
 
 func _on_timeout() -> void:
+	Sound.rplay("lightflicker")
 	for i in randi_range(1,2):
 		await fliker(waitTime())
 		lightOn(waitTime())
