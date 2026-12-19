@@ -8,8 +8,8 @@ Pin cards to the corkboard, connect them with red string, and build a story the 
 ![gameplay screenshot](_forREADME/preview.gif)
 
 ## About
-Built solo with [Godot 4.6.2](https://godotengine.org/) in 72 hours for [The Eye Jam III: Folk Horror](https://itch.io/jam/the-eye-jam3), under the theme "Folk Horror" and "Cult".
-
+Built solo with [Godot 4.6.2](https://godotengine.org/) in 10 days for [The Eye Jam III: Folk Horror](https://itch.io/jam/the-eye-jam3), under the theme "Folk Horror" and "Cult".
+***Note:** Actual development time was about 6 days due to college exam during the week.*
 
 
 ## How to Play
